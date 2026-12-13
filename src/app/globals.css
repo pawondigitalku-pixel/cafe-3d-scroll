@@ -1,60 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f3ebdd;
-  --color-paper-deep: #e9dec9;
-  --color-ink: #2b1d14;
-  --color-ink-soft: #5a4a3e;
-  --color-terracotta: #b5532f;
-  --color-olive: #5e6b3a;
+  --color-white: #ffffff;
+  --color-cocoa: #4a2c20;
+  --color-cocoa-soft: #7a6156;
+  --color-latte: #e9d6bf;
+  --color-latte-soft: #f6ede2;
 
-  --font-serif: "Fraunces Variable", "Fraunces", Georgia, serif;
-  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Fredoka Variable", "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
-  background-color: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--color-white);
+  color: var(--color-cocoa);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
-::selection { background: var(--color-terracotta); color: var(--color-paper); }
+::selection { background: var(--color-latte); color: var(--color-cocoa); }
 
-/* Judul ala majalah 70-an: optical size besar, sedikit lembut */
-.display {
-  font-family: var(--font-serif);
-  font-optical-sizing: auto;
-  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0;
-}
-.display-italic {
-  font-style: italic;
-  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
-}
+section[id] { scroll-margin-top: 5rem; }
 
-/* Tekstur kertas: noise statis + serat halus, tanpa animasi */
-.paper-texture {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 50;
-  opacity: 0.35;
-  mix-blend-mode: multiply;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.11 0 0 0 0 0.08 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.4' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23f)'/%3E%3C/svg%3E");
-}
-
-/* Vinyet hangat di tepi halaman */
-.paper-vignette {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(120% 90% at 50% 40%, transparent 60%, rgba(120, 84, 48, 0.10) 100%);
-}
+/* Sembunyikan scrollbar di carousel ponsel, tetap bisa digeser */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
