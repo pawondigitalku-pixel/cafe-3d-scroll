@@ -1,32 +1,37 @@
-import type { Metadata } from "next";
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
+import { Fredoka, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { brand } from "@/data/content";
+
+const fredoka = Fredoka({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-fredoka",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "NAVIS — Ship Manufacture",
-  description: "Precision engineering, global maritime standards. Building the future of the seas.",
+  title: `${brand.name} — ${brand.tagline}`,
+  description: brand.tagline,
+  openGraph: { images: ["/images/hero-7-botol.jpg"] },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: brand.colors.cream,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body>
-        <div className="grain-overlay" aria-hidden="true" />
-        {children}
-      </body>
+    <html lang="id" className={`${fredoka.variable} ${jakarta.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
