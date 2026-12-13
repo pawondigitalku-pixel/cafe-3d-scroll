@@ -33,6 +33,18 @@ export const hero = {
   },
 };
 
+export const variantSection = {
+  eyebrow: "Varian",
+  title: "Pilih rasa yang paling kamu banget",
+  lede: "Empat racikan kopi, empat tanpa kopi. Semua dibuat segar setiap hari.",
+  categories: {
+    coffee: "Coffee Series",
+    "non-coffee": "Non Coffee",
+  },
+  partnerPrefix: "by", // tampil sebagai "by Ngurmaa" pada varian kolaborasi
+  priceLink: { label: "Lihat harga semua ukuran", href: "#harga" },
+};
+
 export const sizes = ["150 ml", "250 ml", "1000 ml"] as const;
 
 export type Variant = {
