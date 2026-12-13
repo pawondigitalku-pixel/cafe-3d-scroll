@@ -71,6 +71,7 @@ export default function SettingsForm({ initial }: { initial: ContactSettings }) 
       <div aria-live="polite" className="min-h-6 text-sm font-semibold">
         {state.status === "saved" && <p className="text-[#2F6B2A]">{adminPage.saved}</p>}
         {state.status === "invalid" && <p className="text-[#A3231F]">{adminPage.invalid}</p>}
+        {state.status === "failed" && <p className="text-[#A3231F]">{adminPage.saveFailed}</p>}
         {state.status === "expired" && <p className="text-[#A3231F]">{adminPage.sessionExpired}</p>}
       </div>
 

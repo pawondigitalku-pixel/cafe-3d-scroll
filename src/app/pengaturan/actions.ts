@@ -31,7 +31,7 @@ export async function logout() {
 }
 
 export type SaveState = {
-  status?: "saved" | "invalid" | "expired";
+  status?: "saved" | "invalid" | "expired" | "failed";
   errors?: FieldErrors;
   values?: ContactSettings;
 };
@@ -49,7 +49,12 @@ export async function saveContact(_prev: SaveState, form: FormData): Promise<Sav
   const errors = validateContact(values);
   if (Object.keys(errors).length) return { status: "invalid", errors, values };
 
-  await saveContactSettings(values);
+  try {
+    await saveContactSettings(values);
+  } catch (e) {
+    console.error(e);
+    return { status: "failed", values };
+  }
   revalidatePath("/");
   return { status: "saved", values };
 }
