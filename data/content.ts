@@ -54,6 +54,25 @@ export const priceSection = {
   poSize: "150 ml", // ukuran yang diberi tanda * (lihat orderNote)
 };
 
+export const orderSection = {
+  eyebrow: "Pesan",
+  title: "Pesan cukup lewat DM",
+  lede: "Kirim DM ke Instagram kami. Biar cepat diproses, pakai format pesan di bawah ini.",
+  steps: ["Pilih varian dan ukuran", "Salin format pesan", "Kirim lewat DM Instagram"],
+  template: {
+    title: "Format pesan",
+    text: "Halo BotolKopiku! Saya mau pesan:\n- Varian: \n- Ukuran: 250 ml\n- Jumlah: \n- Nama: ",
+    copyLabel: "Salin format",
+    copiedLabel: "Tersalin!",
+  },
+  primaryCta: { label: "Kirim DM" }, // + @botolkopiku_
+  partnerCta: { label: "Pesan Susu Kurma" }, // + @ngurmaa.id
+  image: { src: "/images/botol-gula-aren-cutout.webp", alt: "", width: 640, height: 1108 },
+};
+
+/** Link langsung ke DM Instagram, mis. dmUrl("botolkopiku_"). */
+export const dmUrl = (handle: string) => `https://ig.me/m/${handle}`;
+
 export const sizes = ["150 ml", "250 ml", "1000 ml"] as const;
 
 export type Variant = {
