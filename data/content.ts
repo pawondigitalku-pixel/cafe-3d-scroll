@@ -177,6 +177,7 @@ export const adminPage = {
   save: "Simpan",
   saved: "Tersimpan. Website sudah memakai kontak baru.",
   invalid: "Periksa lagi kolom yang ditandai.",
+  saveFailed: "Gagal menyimpan. Coba lagi sebentar lagi.",
   sessionExpired: "Sesi habis. Silakan masuk lagi.",
   logout: "Keluar",
   viewSite: "Lihat website",
