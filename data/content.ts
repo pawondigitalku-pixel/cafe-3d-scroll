@@ -45,6 +45,15 @@ export const variantSection = {
   priceLink: { label: "Lihat harga semua ukuran", href: "#harga" },
 };
 
+export const priceSection = {
+  eyebrow: "Harga",
+  title: "Pilih ukuran, sesuaikan kebutuhan",
+  lede: "Satu botol buat diri sendiri, atau satu liter buat rame-rame.",
+  variantColumn: "Varian",
+  highlightSize: "250 ml", // kolom yang diberi sorotan
+  poSize: "150 ml", // ukuran yang diberi tanda * (lihat orderNote)
+};
+
 export const sizes = ["150 ml", "250 ml", "1000 ml"] as const;
 
 export type Variant = {
