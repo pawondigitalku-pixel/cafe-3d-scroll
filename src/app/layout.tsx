@@ -1,32 +1,31 @@
-import type { Metadata } from "next";
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
+import { Anton, Bodoni_Moda, Manrope } from "next/font/google";
 import "./globals.css";
 
+const anton = Anton({ weight: "400", subsets: ["latin", "latin-ext"], variable: "--font-anton", display: "swap" });
+const bodoni = Bodoni_Moda({
+  subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
+  variable: "--font-bodoni",
+  display: "swap",
+});
+const manrope = Manrope({ subsets: ["latin", "latin-ext"], variable: "--font-manrope", display: "swap" });
+
 export const metadata: Metadata = {
-  title: "NAVIS — Ship Manufacture",
-  description: "Precision engineering, global maritime standards. Building the future of the seas.",
+  title: "VESPÈRE — Maison d'Extraits",
+  description: "Ten extraits distilled from resin, smoke & skin. Real-time 3D bottles, composed in Uzès.",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#5e1824",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body>
-        <div className="grain-overlay" aria-hidden="true" />
-        {children}
-      </body>
+    <html lang="en" className={`${anton.variable} ${bodoni.variable} ${manrope.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

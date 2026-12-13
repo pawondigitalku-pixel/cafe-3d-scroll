@@ -1,6 +1,18 @@
 @import "tailwindcss";
 
 @theme {
+  /* ── VESPÈRE house style ─────────────────────────────── */
+  --color-ivory:       #f3ece2;
+  --color-garnet:      #5e1824;
+  --color-garnet-soft: #8e2a38;
+  --color-brass:       #c8a255;
+  --color-ink:         #1e1412;
+
+  --font-display: var(--font-anton), "Anton", Impact, sans-serif;
+  --font-serif:   var(--font-bodoni), "Bodoni Moda", Didot, Georgia, serif;
+  --font-sans:    var(--font-manrope), "Manrope", system-ui, sans-serif;
+
+  /* ── legacy NAVIS tokens (/navis) ───────────────────── */
   --color-navy:        #0a0e1a;
   --color-navy-800:    #0f1528;
   --color-navy-700:    #151c35;
@@ -8,29 +20,82 @@
   --color-blue:        #2563eb;
   --color-blue-light:  #3b82f6;
   --color-cyan:        #06b6d4;
-  --color-ivory:       #f0f4ff;
   --color-ivory-400:   #a8b4cc;
   --color-gold:        #c9a96e;
-
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans:  'Inter', system-ui, -apple-system, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: auto; font-size: 16px; }
+html { font-size: 16px; }
+html.is-locked, html.is-locked body { overflow: hidden; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
 
 body {
-  background-color: var(--color-navy);
-  color: var(--color-ivory);
+  background-color: var(--color-ivory);
+  color: var(--color-garnet);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-::-webkit-scrollbar          { width: 3px; }
-::-webkit-scrollbar-track    { background: var(--color-navy); }
-::-webkit-scrollbar-thumb    { background: var(--color-blue); border-radius: 2px; }
+::selection { background: var(--color-garnet); color: var(--color-ivory); }
+:focus-visible { outline: 2px solid var(--color-brass); outline-offset: 3px; border-radius: 4px; }
+
+/* one button style, one radius (pill) */
+.btn-primary, .btn-brass {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border-radius: 999px; padding: .8rem 1.6rem;
+  font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+  transition: transform .4s cubic-bezier(.2,.8,.2,1), background-color .3s, color .3s;
+}
+.btn-primary { background: var(--color-garnet); color: var(--color-ivory); }
+.btn-primary:hover { background: var(--color-ink); transform: translateY(-2px); }
+.btn-brass { background: var(--color-brass); color: var(--color-garnet); }
+.btn-brass:hover { background: var(--color-ivory); transform: translateY(-2px); }
+
+.field { display: grid; gap: .35rem; }
+.field span { font-size: 10px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; opacity: .6; }
+.field input, .field textarea {
+  background: transparent; border: 0; border-bottom: 1px solid rgb(243 236 226 / .35);
+  padding: .5rem 0; color: inherit; font-size: 1rem; resize: none;
+}
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--color-brass); }
+.field textarea::placeholder { color: rgb(243 236 226 / .4); }
+
+/* name swap */
+@keyframes name-in { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.hero-name { animation: name-in .7s cubic-bezier(.2,.8,.2,1) both; }
+
+@keyframes look-in { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+.look-in { animation: look-in .8s cubic-bezier(.2,.8,.2,1) both; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 40s linear infinite; }
+
+/* warm drifting clouds behind the featured bottle */
+@keyframes drift { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-3%,2%,0) scale(1.06); } }
+.clouds {
+  background:
+    radial-gradient(28% 30% at 22% 30%, rgb(224 146 31 / .22), transparent 70%),
+    radial-gradient(30% 34% at 78% 62%, rgb(224 146 31 / .18), transparent 70%),
+    radial-gradient(40% 30% at 50% 95%, rgb(142 42 56 / .12), transparent 70%),
+    radial-gradient(80% 70% at 50% 45%, #fbf6ee, #f1e5d6);
+  animation: drift 18s ease-in-out infinite;
+}
+
+.grain-static {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* ── legacy NAVIS styles (/navis) ───────────────────────── */
+.navis-root { background: var(--color-navy); color: #f0f4ff; font-family: 'Inter', system-ui, sans-serif; }
+.navis-root ::-webkit-scrollbar { width: 3px; }
 
 .grain-overlay {
   position: fixed; inset: -50%; width: 200%; height: 200%;
