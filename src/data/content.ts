@@ -8,7 +8,7 @@
  * - file logo (brand.logo.src)
  * - nomor WhatsApp (brand.whatsapp.number)
  * - foto tiap botol (variant.image) — selama null, kartu memakai ilustrasi botol
- * - cek 2 tagline yang ditandai "perlu cek label"
+ * - cek tagline Chocolate Signature (ditandai "perlu cek label")
  */
 
 export type Variant = {
@@ -118,8 +118,7 @@ export const variants: Variant[] = [
     id: "roasted-oolong-milk-tea",
     name: "Roasted Oolong Milk Tea",
     category: "non-coffee",
-    // TODO: perlu cek label — terbaca samar ("…Tegukan, Langsung Ketagihan").
-    tagline: null,
+    tagline: "Mulai Tegukan, Langsung Ketagihan",
     description: "Teh oolong panggang, creamy milk tea",
     accent: "#B8642F",
     liquid: "#D3B08A",
