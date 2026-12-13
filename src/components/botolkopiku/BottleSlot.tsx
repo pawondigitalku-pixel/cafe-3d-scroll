@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { orderSection } from "@/data/content";
+import { bottleFallback } from "@/data/content";
 
 type Props = {
   variant: string;
@@ -17,7 +17,7 @@ type Props = {
  * di sini hanya ada gambar cadangan untuk perangkat tanpa WebGL.
  */
 export default function BottleSlot({ variant, mode = "front", ring, ringColor, className = "", fallbackAlt = "", eager = false }: Props) {
-  const img = orderSection.image;
+  const img = bottleFallback;
   return (
     <div
       data-bottle-slot
@@ -25,7 +25,7 @@ export default function BottleSlot({ variant, mode = "front", ring, ringColor, c
       data-mode={mode}
       data-ring={ring}
       data-ring-color={ringColor}
-      className={`relative ${className}`}
+      className={`${/\babsolute\b/.test(className) ? "" : "relative "}${className}`}
     >
       <Image
         src={img.src}

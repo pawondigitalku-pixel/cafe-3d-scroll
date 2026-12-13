@@ -34,3 +34,11 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+@keyframes bk-spin { to { transform: rotate(360deg); } }
+.bk-spin { animation: bk-spin 22s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .bk-spin { animation: none; } }
+
+@keyframes bk-rise { from { opacity: 0; transform: translateY(0.4em); } to { opacity: 1; transform: none; } }
+.bk-rise { animation: bk-rise 0.7s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .bk-rise { animation: none; } }

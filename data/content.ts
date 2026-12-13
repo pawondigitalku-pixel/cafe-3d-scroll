@@ -5,7 +5,6 @@ export const brand = {
   partner: "Ngurmaa",
   tagline: "Racikan segar, tiap hari. Kopi enak, mood naik.",
   instagram: { botolkopiku: "botolkopiku_", ngurmaa: "ngurmaa.id" },
-  instagramUrl: "https://www.instagram.com/botolkopiku_/",
   colors: {
     cream: "#F3EBDD",
     creamCard: "#EBDCC6",
@@ -14,40 +13,79 @@ export const brand = {
   },
 };
 
-export const nav = [
-  { label: "Varian", href: "#varian" },
-  { label: "Harga", href: "#harga" },
-  { label: "Galeri", href: "#galeri" },
-  { label: "Pesan", href: "#pesan" },
-];
+/** Foto botol yang tampil kalau botol 3D tidak bisa dijalankan perangkat. */
+export const bottleFallback = { src: "/images/botol-gula-aren-cutout.webp", width: 640, height: 1108 };
+
+/** Layar pembuka sebelum halaman tampil. */
+export const intro = { label: "Meracik", sub: "Kopi & minuman susu botolan" };
+
+export const nav = {
+  menu: "Menu",
+  close: "Tutup",
+  order: "Pesan",
+  links: [
+    { label: "Varian", href: "#varian" },
+    { label: "Racikan", href: "#racikan" },
+    { label: "Koleksi", href: "#koleksi" },
+    { label: "Harga", href: "#harga" },
+    { label: "Dapur", href: "#dapur" },
+    { label: "Pesan", href: "#pesan" },
+  ],
+  variantsTitle: "Semua varian",
+};
 
 export const hero = {
   title: "Setiap tegukan, cerita yang segar",
   // subjudul memakai brand.tagline
-  primaryCta: { label: "Lihat Varian", href: "#varian" },
-  secondaryCta: { label: "Pesan via Instagram" }, // link: akun Instagram di /pengaturan
-  ring: "Racikan segar tiap hari · Kopi enak, mood naik · ", // teks melingkar di sekitar botol
-  bottleVariant: "kopi-susu-gula-aren", // botol 3D yang tampil di hero
-  scrollHint: "Gulir pelan-pelan",
-  image: {
-    src: "/images/hero-7-botol-tanpa-teks.webp",
-    alt: "Tujuh botol BotolKopiku: Chocolate Signature, Caramel Macchiato, Matcha Latte, Roasted Oolong Milk Tea, Butterscotch Latte, Kopi Susu Gula Aren, dan Americano",
-    width: 1080,
-    height: 822,
+  ring: "Diracik pagi ✦ Dibotolkan segar ✦ Langsung diantar ✦ ", // teks melingkar di tepi lingkaran
+  edition: ["8 varian", "Dibuat segar setiap hari"],
+  prev: "Varian sebelumnya",
+  next: "Varian berikutnya",
+  scrollHint: "Gulir untuk kenalan",
+  startVariant: "kopi-susu-gula-aren", // varian yang tampil pertama kali
+};
+
+export const spotlight = {
+  eyebrow: "Varian pilihan",
+  specs: {
+    category: "Kategori",
+    ingredients: "Bahan utama",
+    serve: "Penyajian",
+    maker: "Dibuat oleh",
   },
+  serveValue: "Dingin, langsung minum",
+  sizeLabel: "Pilih ukuran",
+  ctaWhatsapp: "Pesan via WhatsApp",
+  ctaInstagram: "Pesan via DM",
+  // foto asli yang tampil mengambang di samping botol
+  photos: {
+    "kopi-susu-gula-aren": "/images/asli-gula-aren.webp",
+    "butterscotch-latte": "/images/asli-butterscotch.webp",
+    default: "/images/botol-berembun.webp",
+  } as Record<string, string>,
+  photoAlt: "Foto asli botol BotolKopiku",
+};
+
+export const racikan = {
+  eyebrow: "Racikan",
+  title: (n: number) => `${["Nol", "Satu", "Dua", "Tiga", "Empat"][n] ?? n} bahan, satu rasa.`,
+  lede: "Tidak banyak bahan, tapi semuanya dipilih dan diracik segar setiap hari.",
+  roles: ["Dasar", "Paduan", "Sentuhan"], // label urutan bahan ke-1, ke-2, ke-3
+};
+
+export const koleksi = {
+  eyebrow: "Koleksi",
+  title: "Semua varian",
+  hint: "Ketuk botol untuk lihat detailnya",
+  band: "Racikan segar ✦ Tanpa pengawet ✦ Bahan premium ✦ Segar setiap hari ✦ ",
 };
 
 export const variantSection = {
-  eyebrow: "Varian",
-  title: "Pilih rasa yang paling kamu banget",
-  lede: "Empat racikan kopi, empat tanpa kopi. Semua dibuat segar setiap hari.",
   categories: {
     coffee: "Coffee Series",
     "non-coffee": "Non Coffee",
   },
   partnerPrefix: "by", // tampil sebagai "by Ngurmaa" pada varian kolaborasi
-  priceLink: { label: "Lihat harga semua ukuran", href: "#harga" },
-  priceLabel: "Harga", // "Harga Rp 20.000 / 250 ml"
 };
 
 export const priceSection = {
@@ -59,43 +97,52 @@ export const priceSection = {
   poSize: "150 ml", // ukuran yang diberi tanda * (lihat orderNote)
 };
 
-export const gallerySection = {
-  eyebrow: "Galeri",
-  title: "Dibuat fresh, langsung dari dapur",
+export const dapur = {
+  eyebrow: "Dapur",
+  title: "Dari dapur kami",
   lede: "Bukan stok gudang. Diracik, dibotolkan, lalu sampai ke tanganmu.",
   videoLabel: { pause: "Jeda video", play: "Putar video" },
-  items: [
-    { type: "video", src: "/video/dibuat-fresh.mp4", poster: "/video/dibuat-fresh-poster.jpg", width: 1280, height: 720, caption: "Diracik setiap pagi" },
-    { type: "image", src: "/images/asli-gula-aren.webp", width: 1200, height: 2132, alt: "Botol Kopi Susu Gula Aren dipegang di tangan", caption: "Kopi Susu Gula Aren" },
-    { type: "image", src: "/images/botol-berembun.webp", width: 1080, height: 1076, alt: "Botol-botol BotolKopiku berembun dingin di dalam kotak pendingin", caption: "Dingin, siap diantar" },
-    { type: "image", src: "/images/asli-butterscotch.webp", width: 1200, height: 2132, alt: "Botol Butterscotch Latte dipegang di tangan", caption: "Butterscotch Latte" },
+  panels: [
+    { type: "video", src: "/video/dibuat-fresh.mp4", poster: "/video/dibuat-fresh-poster.jpg", width: 1280, height: 720, big: "Diracik setiap pagi." },
+    { type: "image", src: "/images/asli-gula-aren.webp", width: 1200, height: 2132, alt: "Botol Kopi Susu Gula Aren dipegang di tangan", big: "Pas di genggaman." },
+    { type: "image", src: "/images/botol-berembun.webp", width: 1080, height: 1076, alt: "Botol-botol BotolKopiku berembun dingin di dalam kotak pendingin", big: "Dingin, siap diantar." },
+    { type: "image", src: "/images/asli-butterscotch.webp", width: 1200, height: 2132, alt: "Botol Butterscotch Latte dipegang di tangan", big: "Tinggal sruput." },
   ],
 } as const;
 
+const defaultTemplate = "Halo BotolKopiku! Saya mau pesan:\n- Varian: \n- Ukuran: 250 ml\n- Jumlah: \n- Nama: ";
+
 export const orderSection = {
   eyebrow: "Pesan",
-  title: "Tinggal chat, kami siapkan",
-  lede: "Pesan lewat kontak di bawah. Biar cepat diproses, pakai format pesan ini.",
-  steps: ["Pilih varian dan ukuran", "Salin format pesan", "Kirim lewat chat"],
+  title: ["Yuk, racik", "pesananmu."],
+  lede: "Chat kami, sebutkan varian dan ukuran. Biar cepat diproses, pakai format pesan di bawah.",
+  circle: "Chat kami ✦ Chat kami ✦ ", // tombol bulat berputar
+  topicsTitle: "Mau pesan apa?",
+  // pilihan cepat: membuka WhatsApp dengan pesan yang sudah terisi
+  topics: [
+    { label: "Pesan satuan", message: defaultTemplate },
+    { label: "1 liter untuk acara", message: "Halo BotolKopiku! Saya mau pesan ukuran 1000 ml untuk acara:\n- Varian: \n- Jumlah: \n- Tanggal: \n- Nama: " },
+    { label: "PO 150 ml", message: "Halo BotolKopiku! Saya mau PO ukuran 150 ml:\n- Varian: \n- Jumlah: \n- Nama: " },
+  ],
   template: {
     title: "Format pesan",
-    text: "Halo BotolKopiku! Saya mau pesan:\n- Varian: \n- Ukuran: 250 ml\n- Jumlah: \n- Nama: ",
+    text: defaultTemplate,
     copyLabel: "Salin format",
     copiedLabel: "Tersalin!",
   },
-  whatsappCta: { label: "Pesan via WhatsApp" },
-  primaryCta: { label: "Kirim DM" }, // + @akun Instagram BotolKopiku
-  partnerCta: { label: "Pesan Susu Kurma" }, // + @akun Instagram Ngurmaa
-  image: { src: "/images/botol-gula-aren-cutout.webp", alt: "", width: 640, height: 1108 },
-  ring: "Pesan hari ini · Diantar segar · ",
-  bottleVariant: "kopi-susu-gula-aren",
+  labels: { whatsapp: "WhatsApp", instagram: "Instagram", partner: "Susu Kurma" },
   noContact: "Kontak pemesanan sedang diperbarui. Coba lagi sebentar ya.",
 };
+
+/** Isi pesan WhatsApp saat memesan varian tertentu dari bagian Varian. */
+export const orderMessage = (variantName: string, size: string) =>
+  `Halo BotolKopiku! Saya mau pesan:\n- Varian: ${variantName}\n- Ukuran: ${size}\n- Jumlah: \n- Nama: `;
 
 export const footer = {
   wordmark: "BotolKopiku",
   partnerLine: "Partner resmi Ngurmaa · Susu Kurma Premium",
   copyright: "© 2026 BotolKopiku",
+  columns: { menu: "Menu", contact: "Kontak" },
 };
 
 /**
@@ -104,7 +151,7 @@ export const footer = {
  */
 export const contactDefaults = {
   whatsappNumber: "", // kosong = tombol WhatsApp disembunyikan sampai diisi di /pengaturan
-  whatsappMessage: orderSection.template.text,
+  whatsappMessage: defaultTemplate,
   instagramBotolkopiku: "botolkopiku_",
   instagramNgurmaa: "ngurmaa.id",
 };
@@ -136,9 +183,6 @@ export const adminPage = {
   test: "Coba link",
 };
 
-/** Link langsung ke DM Instagram, mis. dmUrl("botolkopiku_"). */
-export const dmUrl = (handle: string) => `https://ig.me/m/${handle}`;
-
 export const sizes = ["150 ml", "250 ml", "1000 ml"] as const;
 
 export type Variant = {
@@ -149,8 +193,9 @@ export type Variant = {
   tagline: string | null; // tulisan kecil di label botol
   accent: string; // warna garis & judul varian
   liquid: string; // warna isi botol pada botol 3D
+  ingredients: string[]; // bahan utama (sesuai deskripsi di daftar harga)
   prices: [number, number, number]; // 150 ml, 250 ml, 1000 ml (Rupiah)
-  image: string;
+  image: string; // foto botol per varian (tampil otomatis kalau filenya ada)
   byPartner?: boolean;
 };
 
@@ -163,6 +208,7 @@ export const variants: Variant[] = [
     tagline: "Bangun, Fokus, Gas",
     accent: "#1E1A17",
     liquid: "#2B1A12",
+    ingredients: ["Espresso", "Air"],
     prices: [9000, 14000, 45000],
     image: "/images/variants/americano.png",
   },
@@ -174,6 +220,7 @@ export const variants: Variant[] = [
     tagline: "Santai Dulu, Sruput Dulu",
     accent: "#C8202A",
     liquid: "#B98455",
+    ingredients: ["Espresso", "Susu segar", "Gula aren"],
     prices: [13000, 20000, 69000],
     image: "/images/variants/kopi-susu-gula-aren.png",
   },
@@ -185,6 +232,7 @@ export const variants: Variant[] = [
     tagline: "Creamy Banget, Happy Terus",
     accent: "#E3A12A",
     liquid: "#D2A465",
+    ingredients: ["Espresso", "Susu segar", "Butterscotch"],
     prices: [14000, 21000, 73000],
     image: "/images/variants/butterscotch-latte.png",
   },
@@ -196,6 +244,7 @@ export const variants: Variant[] = [
     tagline: "Smooth, Sweet, Repeat",
     accent: "#C9773A",
     liquid: "#BE8650",
+    ingredients: ["Espresso", "Susu segar", "Karamel"],
     prices: [14000, 21000, 73000],
     image: "/images/variants/caramel-macchiato.png",
   },
@@ -207,6 +256,7 @@ export const variants: Variant[] = [
     tagline: "Manisnya Bikin Senyum" /* TODO: cek label */,
     accent: "#5A3524",
     liquid: "#5E3A28",
+    ingredients: ["Cokelat", "Susu segar"],
     prices: [14500, 22000, 82000],
     image: "/images/variants/chocolate-signature.png",
   },
@@ -218,6 +268,7 @@ export const variants: Variant[] = [
     tagline: "Green Flag Dalam Setiap Tegukan",
     accent: "#5E8A2E",
     liquid: "#9DB86A",
+    ingredients: ["Matcha", "Susu segar"],
     prices: [14500, 22000, 82000],
     image: "/images/variants/matcha-latte.png",
   },
@@ -229,6 +280,7 @@ export const variants: Variant[] = [
     tagline: "Mulai Tegukan, Langsung Ketagihan",
     accent: "#B8642F",
     liquid: "#BF9068",
+    ingredients: ["Teh oolong panggang", "Susu segar"],
     prices: [12000, 18000, 61000],
     image: "/images/variants/roasted-oolong-milk-tea.png",
   },
@@ -240,6 +292,7 @@ export const variants: Variant[] = [
     tagline: null,
     accent: "#8E2B1E",
     liquid: "#C9A27C",
+    ingredients: ["Susu segar", "Sari kurma"],
     prices: [11000, 17000, 57000],
     image: "/images/variants/susu-kurma-premium.png",
     byPartner: true,

@@ -45,6 +45,23 @@ function liquidProfile() {
   ];
 }
 
+/** Tutup putih bergerigi seperti tutup botol asli BotolKopiku. */
+function capGeometry() {
+  const g = new THREE.CylinderGeometry(0.245, 0.25, 0.34, 120, 1, false);
+  const pos = g.attributes.position;
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    const r = Math.hypot(v.x, v.z);
+    if (r < 0.2) continue; // tutup atas
+    const a = Math.atan2(v.z, v.x);
+    const k = (r + Math.max(0, Math.cos(a * 60)) * 0.007) / r;
+    pos.setXYZ(i, v.x * k, v.y, v.z * k);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
 function shadowTexture() {
   const c = document.createElement("canvas");
   c.width = c.height = 128;
@@ -78,6 +95,7 @@ function Bottle({ fonts }: { fonts: Fonts }) {
       liquid: new THREE.LatheGeometry(liquidProfile(), 72),
       // thetaStart -π: tengah tekstur (u = 0.5) menghadap kamera
       label: new THREE.CylinderGeometry(0.512, 0.512, 0.98, 96, 1, true, -Math.PI, TAU),
+      cap: capGeometry(),
       ring: new THREE.CylinderGeometry(0.9, 0.9, 0.12, 128, 1, true, -Math.PI, TAU),
     }),
     [],
@@ -169,7 +187,7 @@ function Bottle({ fonts }: { fonts: Fonts }) {
 
     // 3. varian: putar satu kali, ganti label saat label membelakangi kamera
     const want = best.dataset.variant || variants[0].id;
-    const mode = best.dataset.mode === "spin" ? "spin" : "front";
+    const mode = best.dataset.mode === "spin" ? "spin" : best.dataset.mode === "still" ? "still" : "front";
     const scrollY = window.scrollY;
     const scrollDelta = scrollY - st.lastScroll;
     st.lastScroll = scrollY;
@@ -188,7 +206,7 @@ function Bottle({ fonts }: { fonts: Fonts }) {
       applyVariant(want);
       st.liquid.copy(st.liquidTarget);
     } else if (want !== st.shown && want !== st.pending) {
-      if (st.reduce || !g.visible) {
+      if (st.reduce || !g.visible || mode === "still") {
         applyVariant(want);
         st.pending = "";
       } else {
@@ -205,7 +223,11 @@ function Bottle({ fonts }: { fonts: Fonts }) {
     }
 
     // 4. rotasi
-    if (st.reduce) {
+    if (st.reduce || mode === "still") {
+      if (mode === "still" && st.pending) {
+        applyVariant(st.pending);
+        st.pending = "";
+      }
       st.rot = 0;
     } else if (st.pending) {
       st.rot += (st.rotTarget - st.rot) * (1 - Math.exp(-dt * 3.2)) + dt * 0.6;
@@ -266,18 +288,17 @@ function Bottle({ fonts }: { fonts: Fonts }) {
               depthWrite={false}
             />
           </mesh>
-          {/* bibir leher + tutup hitam */}
-          <mesh position={[0, 1.9, 0]}>
-            <cylinderGeometry args={[0.232, 0.232, 0.05, 48]} />
-            <meshStandardMaterial color="#141210" roughness={0.45} />
+          {/* cincin segel + tutup putih bergerigi (seperti botol asli) */}
+          <mesh position={[0, 1.91, 0]}>
+            <cylinderGeometry args={[0.236, 0.236, 0.06, 64]} />
+            <meshStandardMaterial color="#f4f2ee" roughness={0.5} />
           </mesh>
-          <mesh position={[0, 2.13, 0]}>
-            <cylinderGeometry args={[0.235, 0.24, 0.38, 48]} />
-            <meshStandardMaterial color="#161412" roughness={0.42} metalness={0.05} />
+          <mesh geometry={geo.cap} position={[0, 2.13, 0]}>
+            <meshStandardMaterial color="#fbfaf7" roughness={0.42} />
           </mesh>
-          <mesh position={[0, 2.325, 0]}>
-            <cylinderGeometry args={[0.228, 0.235, 0.012, 48]} />
-            <meshStandardMaterial color="#26221f" roughness={0.35} />
+          <mesh position={[0, 2.302, 0]}>
+            <cylinderGeometry args={[0.238, 0.245, 0.012, 64]} />
+            <meshStandardMaterial color="#ffffff" roughness={0.3} />
           </mesh>
         </group>
 
