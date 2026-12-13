@@ -1,72 +1,60 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy:        #0a0e1a;
-  --color-navy-800:    #0f1528;
-  --color-navy-700:    #151c35;
-  --color-steel:       #1e2d4a;
-  --color-blue:        #2563eb;
-  --color-blue-light:  #3b82f6;
-  --color-cyan:        #06b6d4;
-  --color-ivory:       #f0f4ff;
-  --color-ivory-400:   #a8b4cc;
-  --color-gold:        #c9a96e;
+  --color-paper: #f3ebdd;
+  --color-paper-deep: #e9dec9;
+  --color-ink: #2b1d14;
+  --color-ink-soft: #5a4a3e;
+  --color-terracotta: #b5532f;
+  --color-olive: #5e6b3a;
 
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans:  'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: auto; font-size: 16px; }
+html { -webkit-text-size-adjust: 100%; }
 
 body {
-  background-color: var(--color-navy);
-  color: var(--color-ivory);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
 }
 
-::-webkit-scrollbar          { width: 3px; }
-::-webkit-scrollbar-track    { background: var(--color-navy); }
-::-webkit-scrollbar-thumb    { background: var(--color-blue); border-radius: 2px; }
+::selection { background: var(--color-terracotta); color: var(--color-paper); }
 
-.grain-overlay {
-  position: fixed; inset: -50%; width: 200%; height: 200%;
-  pointer-events: none; z-index: 9999; opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  animation: grain-shift 0.6s steps(2) infinite;
-  will-change: transform;
+/* Judul ala majalah 70-an: optical size besar, sedikit lembut */
+.display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0;
+}
+.display-italic {
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
 }
 
-@keyframes grain-shift {
-  0%   { transform: translate(0,0); }  20%  { transform: translate(-2%,-3%); }
-  40%  { transform: translate(3%,1%); } 60%  { transform: translate(-1%,3%); }
-  80%  { transform: translate(2%,-2%); } 100% { transform: translate(-3%,1%); }
+/* Tekstur kertas: noise statis + serat halus, tanpa animasi */
+.paper-texture {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.11 0 0 0 0 0.08 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.4' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23f)'/%3E%3C/svg%3E");
 }
 
-@keyframes ticker {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-.ticker-track { animation: ticker 30s linear infinite; white-space: nowrap; display: inline-flex; }
-.ticker-track:hover { animation-play-state: paused; }
-
-@keyframes preloader-rise {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes preloader-bar {
-  0% { transform: scaleX(0); } 100% { transform: scaleX(1); }
-}
-
-@keyframes card-slide-in {
-  from { opacity: 0; transform: translateX(40px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes dining-scroll-left {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+/* Vinyet hangat di tepi halaman */
+.paper-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 60%, rgba(120, 84, 48, 0.10) 100%);
 }

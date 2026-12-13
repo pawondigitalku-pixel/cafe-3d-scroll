@@ -1,31 +1,28 @@
-import type { Metadata } from "next";
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/fraunces/full.css";
+import "@fontsource-variable/fraunces/full-italic.css";
+import "@fontsource-variable/inter";
 import "./globals.css";
+import { brand, hero } from "@/data/content";
 
 export const metadata: Metadata = {
-  title: "NAVIS — Ship Manufacture",
-  description: "Precision engineering, global maritime standards. Building the future of the seas.",
+  title: `${brand.name} — ${brand.tagline}`,
+  description: hero.lede,
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#F3EBDD",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="id">
       <body>
-        <div className="grain-overlay" aria-hidden="true" />
-        {children}
+        <div className="paper-vignette" aria-hidden="true" />
+        <div className="paper-texture" aria-hidden="true" />
+        <div className="relative z-10">{children}</div>
       </body>
     </html>
   );
