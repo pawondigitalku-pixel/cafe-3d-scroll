@@ -39,9 +39,9 @@ export default function Preloader() {
       className={`preloader fixed inset-0 z-[100] flex flex-col items-center justify-center bg-cream transition-transform duration-[900ms] ease-[cubic-bezier(.76,0,.24,1)] ${done ? "-translate-y-full" : ""}`}
     >
       <p className="font-display text-5xl font-semibold tracking-tight sm:text-7xl">{brand.name}</p>
-      <p className="mt-2 text-sm font-semibold text-cocoa/60">{intro.sub}</p>
+      <p className="mt-2 text-sm font-semibold text-cocoa/75">{intro.sub}</p>
       <div className="absolute inset-x-5 bottom-6 flex items-end justify-between sm:inset-x-8 sm:bottom-8">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-cocoa/60">{intro.label}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-cocoa/75">{intro.label}</p>
         <p className="font-display text-6xl font-semibold tabular-nums leading-none sm:text-8xl">{String(n).padStart(3, "0")}</p>
       </div>
     </div>

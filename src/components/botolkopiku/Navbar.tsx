@@ -76,7 +76,7 @@ export default function Navbar() {
                     className={`group flex items-baseline gap-4 py-1 font-display text-5xl font-semibold leading-tight tracking-tight transition-[transform,color] duration-700 hover:text-white sm:text-7xl ${open ? "translate-y-0" : "translate-y-full"}`}
                     style={{ transitionDelay: open ? `${120 + i * 50}ms` : "0ms" }}
                   >
-                    <span className="font-sans text-sm font-bold text-cream/40">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-sans text-sm font-bold text-cream/70">{String(i + 1).padStart(2, "0")}</span>
                     {l.label}
                   </a>
                 </li>
@@ -84,7 +84,7 @@ export default function Navbar() {
             </ul>
           </nav>
           <div className="lg:col-span-6 lg:pl-10">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cream/50">{nav.variantsTitle}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cream/70">{nav.variantsTitle}</p>
             <ul className="mt-4 divide-y divide-cream/10 border-y border-cream/10">
               {variants.map((v, i) => (
                 <li key={v.id}>
@@ -98,7 +98,7 @@ export default function Navbar() {
                   >
                     <MiniBottle v={v} hasPhoto={photos[v.id]} className="h-12 w-6" />
                     <span className="flex-1 font-semibold">{v.name}</span>
-                    <span className="text-sm text-cream/60">{formatRupiah(v.prices[mid])}</span>
+                    <span className="text-sm text-cream/70">{formatRupiah(v.prices[mid])}</span>
                   </a>
                 </li>
               ))}

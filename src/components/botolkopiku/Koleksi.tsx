@@ -42,6 +42,8 @@ export default function Koleksi() {
 
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const sec = section.current!;
+      sec.style.height = "calc(100svh + 200vh)";
       const obj = { rot: 0 };
       const t = gsap.to(obj, {
         rot: -180,
@@ -50,13 +52,14 @@ export default function Koleksi() {
           el.dataset.rot = String(obj.rot);
           layout(obj.rot);
         },
-        scrollTrigger: { trigger: section.current, start: "top top", end: () => "+=" + window.innerHeight * 2, pin: true, scrub: 0.8 },
+        scrollTrigger: { trigger: section.current, start: "top top", end: "bottom bottom", scrub: 0.8 },
       });
       const b = gsap.fromTo(band.current, { attr: { startOffset: "0%" } }, { attr: { startOffset: "-50%" }, ease: "none", scrollTrigger: { trigger: section.current, start: "top bottom", end: "bottom top", scrub: 0.5 } });
       return () => {
         t.scrollTrigger?.kill();
         t.kill();
         b.kill();
+        sec.style.height = "";
       };
     });
     return () => {
@@ -66,15 +69,16 @@ export default function Koleksi() {
   }, []);
 
   return (
-    <section ref={section} id="koleksi" aria-labelledby="koleksi-title" className="relative h-[100svh] min-h-[620px] overflow-hidden">
+    <section ref={section} id="koleksi" aria-labelledby="koleksi-title" className="relative">
+      <div className="sticky top-0 h-[100svh] min-h-[620px] overflow-hidden">
       <div className="relative z-10 mx-auto flex max-w-[1400px] items-end justify-between gap-6 px-5 pt-20 sm:px-8 sm:pt-24">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-cocoa/60 sm:text-sm">{koleksi.eyebrow}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-cocoa/75 sm:text-sm">{koleksi.eyebrow}</p>
           <h2 id="koleksi-title" className="mt-2 font-display text-[2.4rem] font-semibold uppercase leading-none tracking-tight sm:text-6xl lg:text-7xl">
             {koleksi.title}
           </h2>
         </div>
-        <p className="hidden max-w-[22ch] text-right text-sm font-semibold text-cocoa/60 sm:block">{koleksi.hint}</p>
+        <p className="hidden max-w-[22ch] text-right text-sm font-semibold text-cocoa/75 sm:block">{koleksi.hint}</p>
       </div>
 
       {/* dinding melengkung */}
@@ -98,7 +102,7 @@ export default function Koleksi() {
                 <MiniBottle v={v} hasPhoto={photos[v.id]} className="absolute inset-x-0 bottom-2 mx-auto h-[86%] transition-transform duration-500 group-hover:-translate-y-2" />
               </div>
               <p className="mt-3 font-display text-base font-semibold leading-tight sm:text-lg">{v.name}</p>
-              <p className="mt-1 text-xs font-semibold text-cocoa/60">
+              <p className="mt-1 text-xs font-semibold text-cocoa/75">
                 {formatRupiah(v.prices[mid])} / {sizes[mid]}
               </p>
             </a>
@@ -118,6 +122,7 @@ export default function Koleksi() {
           </textPath>
         </text>
       </svg>
+      </div>
     </section>
   );
 }

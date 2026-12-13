@@ -54,10 +54,14 @@ export default function Dapur() {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       sc.style.overflowX = "visible";
       const dist = () => Math.max(0, tr.scrollWidth - window.innerWidth);
+      // tinggi section = 1 layar + jarak geser; isinya sticky (tanpa pin → tidak ada lompatan layout)
+      const setH = () => (sec.style.height = `calc(100svh + ${dist()}px)`);
+      setH();
+      ScrollTrigger.addEventListener("refreshInit", setH);
       const t = gsap.to(tr, {
         x: () => -dist(),
         ease: "none",
-        scrollTrigger: { trigger: sec, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: sec, start: "top top", end: "bottom bottom", scrub: 0.6, invalidateOnRefresh: true },
       });
       // teks besar di tiap panel bergeser sedikit lebih lambat (paralaks)
       const texts = gsap.utils.toArray<HTMLElement>("[data-parallax]", tr).map((el) =>
@@ -68,6 +72,8 @@ export default function Dapur() {
         t.scrollTrigger?.kill();
         t.kill();
         gsap.set(tr, { clearProps: "all" });
+        ScrollTrigger.removeEventListener("refreshInit", setH);
+        sec.style.height = "";
         sc.style.overflowX = "";
       };
     });
@@ -75,11 +81,11 @@ export default function Dapur() {
   }, []);
 
   return (
-    <section ref={section} id="dapur" aria-labelledby="dapur-title" className="relative overflow-hidden bg-cocoa text-cream">
-      <div ref={scroller} className="flex h-[100svh] min-h-[600px] snap-x snap-mandatory items-center overflow-x-auto">
+    <section ref={section} id="dapur" aria-labelledby="dapur-title" className="relative overflow-x-clip bg-cocoa text-cream">
+      <div ref={scroller} className="sticky top-0 flex h-[100svh] min-h-[600px] snap-x snap-mandatory items-center overflow-x-auto">
         <ul ref={track} className="flex h-[min(72svh,640px)] items-stretch gap-4 px-5 sm:gap-6 sm:px-8 lg:px-[6vw]">
           <li className="flex w-[min(84vw,520px)] shrink-0 snap-start flex-col justify-end pb-4 pr-6">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cream/55 sm:text-sm">{dapur.eyebrow}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cream/70 sm:text-sm">{dapur.eyebrow}</p>
             <h2 id="dapur-title" className="mt-3 font-display text-[3rem] font-semibold uppercase leading-[0.92] tracking-tight sm:text-7xl">
               {dapur.title}
             </h2>

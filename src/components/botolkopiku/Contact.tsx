@@ -15,7 +15,7 @@ export default function Contact({ contact }: { contact: ContactSettings }) {
       <div className="mx-auto max-w-[1400px] px-5 pt-20 sm:px-8 sm:pt-28">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cream/55 sm:text-sm">{orderSection.eyebrow}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cream/70 sm:text-sm">{orderSection.eyebrow}</p>
             <h2 id="pesan-title" className="mt-3 font-display font-semibold leading-[0.92] tracking-tight">
               <span className="block text-[clamp(2.8rem,12vw,4.5rem)] uppercase lg:text-[6.5rem]">{orderSection.title[0]}</span>
               <span className="block text-[clamp(2.6rem,11vw,4rem)] text-[#E9B47A] lg:text-[6rem]">{orderSection.title[1]}</span>
@@ -50,19 +50,19 @@ export default function Contact({ contact }: { contact: ContactSettings }) {
           <div className="space-y-6 lg:col-span-4">
             {waDisplay && wa && (
               <a href={wa} target="_blank" rel="noopener noreferrer" className="block">
-                <span className="text-xs font-bold uppercase tracking-[0.16em] text-cream/55">{orderSection.labels.whatsapp}</span>
+                <span className="text-xs font-bold uppercase tracking-[0.16em] text-cream/70">{orderSection.labels.whatsapp}</span>
                 <span className="mt-1 block font-display text-2xl font-semibold hover:underline sm:text-3xl">{waDisplay}</span>
               </a>
             )}
             {ig && (
               <a href={ig} target="_blank" rel="noopener noreferrer" className="block">
-                <span className="text-xs font-bold uppercase tracking-[0.16em] text-cream/55">{orderSection.labels.instagram}</span>
+                <span className="text-xs font-bold uppercase tracking-[0.16em] text-cream/70">{orderSection.labels.instagram}</span>
                 <span className="mt-1 block font-display text-2xl font-semibold hover:underline sm:text-3xl">@{contact.instagramBotolkopiku}</span>
               </a>
             )}
             {partner && (
               <a href={partner} target="_blank" rel="noopener noreferrer" className="block">
-                <span className="text-xs font-bold uppercase tracking-[0.16em] text-cream/55">{orderSection.labels.partner}</span>
+                <span className="text-xs font-bold uppercase tracking-[0.16em] text-cream/70">{orderSection.labels.partner}</span>
                 <span className="mt-1 block font-display text-xl font-semibold hover:underline">@{contact.instagramNgurmaa}</span>
               </a>
             )}
@@ -72,7 +72,7 @@ export default function Contact({ contact }: { contact: ContactSettings }) {
           <div className="lg:col-span-3">
             {wa && (
               <>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-cream/55">{orderSection.topicsTitle}</p>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-cream/70">{orderSection.topicsTitle}</p>
                 <ul className="mt-3 flex flex-wrap gap-2 lg:flex-col lg:items-start">
                   {orderSection.topics.map((t) => (
                     <li key={t.label}>
@@ -99,7 +99,7 @@ export default function Contact({ contact }: { contact: ContactSettings }) {
                 <CopyTemplate text={orderSection.template.text} copyLabel={orderSection.template.copyLabel} copiedLabel={orderSection.template.copiedLabel} />
               </div>
             </div>
-            <p className="mt-3 text-sm text-cream/60">* {orderNote}</p>
+            <p className="mt-3 text-sm text-cream/70">* {orderNote}</p>
           </div>
         </div>
       </div>
@@ -107,7 +107,7 @@ export default function Contact({ contact }: { contact: ContactSettings }) {
       <footer className="mt-20">
         <div className="mx-auto grid max-w-[1400px] gap-8 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-cream/55">{footer.columns.menu}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-cream/70">{footer.columns.menu}</p>
             <ul className="mt-3 space-y-1.5 font-semibold">
               {nav.links.map((l) => (
                 <li key={l.href}>
@@ -119,7 +119,7 @@ export default function Contact({ contact }: { contact: ContactSettings }) {
             </ul>
           </div>
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-cream/55">{footer.columns.contact}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-cream/70">{footer.columns.contact}</p>
             <ul className="mt-3 space-y-1.5 font-semibold">
               {[contact.instagramBotolkopiku, contact.instagramNgurmaa].filter(Boolean).map((h) => (
                 <li key={h}>
@@ -134,7 +134,7 @@ export default function Contact({ contact }: { contact: ContactSettings }) {
         <p aria-hidden className="mt-10 select-none whitespace-nowrap pb-[4.5vw] text-center font-display text-[18.5vw] font-semibold leading-[0.8] tracking-tight text-[#E9B47A]">
           {footer.wordmark}
         </p>
-        <div className="mx-auto flex max-w-[1400px] flex-col gap-2 border-t border-cream/15 px-5 py-6 text-sm text-cream/60 sm:flex-row sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-[1400px] flex-col gap-2 border-t border-cream/15 px-5 py-6 text-sm text-cream/70 sm:flex-row sm:justify-between sm:px-8">
           <p>{footer.copyright}</p>
           <p>{footer.partnerLine}</p>
         </div>

@@ -22,7 +22,7 @@ export default function Prices() {
     <section id="harga" aria-labelledby="harga-title" className="scroll-mt-6 bg-cream-card/60 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-cocoa/60 sm:text-sm">{priceSection.eyebrow}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-cocoa/75 sm:text-sm">{priceSection.eyebrow}</p>
           <h2
             id="harga-title"
             className="mt-3 text-balance font-display text-[2.25rem] font-semibold leading-[1.05] tracking-tight sm:text-5xl"
@@ -57,7 +57,7 @@ export default function Prices() {
                   <th
                     scope="colgroup"
                     colSpan={2}
-                    className="px-6 pb-2 pt-6 text-xs font-bold uppercase tracking-[0.16em] text-cocoa/55"
+                    className="px-6 pb-2 pt-6 text-xs font-bold uppercase tracking-[0.16em] text-cocoa/75"
                   >
                     {g.label}
                   </th>
@@ -93,7 +93,7 @@ export default function Prices() {
         <div className="mt-10 space-y-8 md:hidden">
           {groups.map((g) => (
             <div key={g.category}>
-              <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-cocoa/55">{g.label}</h3>
+              <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-cocoa/75">{g.label}</h3>
               <ul className="mt-3 space-y-3">
                 {g.items.map((v) => (
                   <li key={v.id} className="rounded-[1.25rem] bg-white p-4 shadow-[0_10px_24px_-20px_rgba(74,44,32,0.45)]">
@@ -107,7 +107,7 @@ export default function Prices() {
                           key={size}
                           className={`rounded-xl px-2 py-2 text-center ${isHighlight(size) ? "bg-cocoa text-cream" : "bg-cream"}`}
                         >
-                          <dt className={`text-[11px] font-semibold ${isHighlight(size) ? "text-cream/75" : "text-cocoa/60"}`}>
+                          <dt className={`text-[11px] font-semibold ${isHighlight(size) ? "text-cream/75" : "text-cocoa/75"}`}>
                             {sizeLabel(size)}
                           </dt>
                           <dd className="mt-0.5 text-sm font-bold tabular-nums">{formatRupiah(v.prices[i])}</dd>
@@ -121,7 +121,7 @@ export default function Prices() {
           ))}
         </div>
 
-        <p className="mt-5 text-sm text-cocoa/70">* {orderNote}</p>
+        <p className="mt-5 text-sm text-cocoa/75">* {orderNote}</p>
 
         <ul className="mt-10 flex flex-wrap gap-2 sm:grid sm:grid-cols-4 sm:gap-3">
           {benefits.map((b) => (

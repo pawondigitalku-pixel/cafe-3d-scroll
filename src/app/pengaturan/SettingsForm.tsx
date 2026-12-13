@@ -24,7 +24,7 @@ export default function SettingsForm({ initial }: { initial: ContactSettings }) 
         <label htmlFor={key} className="text-sm font-semibold">
           {f.label}
         </label>
-        <p id={`${key}-hint`} className="mt-0.5 text-sm text-cocoa/65">
+        <p id={`${key}-hint`} className="mt-0.5 text-sm text-cocoa/75">
           {f.hint}
         </p>
         <div className="mt-2">{input}</div>

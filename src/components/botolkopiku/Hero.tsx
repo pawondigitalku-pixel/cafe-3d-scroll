@@ -78,7 +78,7 @@ export default function Hero() {
             </h1>
             <p className="mt-3 hidden max-w-[30ch] text-pretty text-cocoa/75 sm:block">{brand.tagline}</p>
           </div>
-          <ul className="hidden text-right text-xs font-bold uppercase tracking-[0.16em] text-cocoa/60 sm:block">
+          <ul className="hidden text-right text-xs font-bold uppercase tracking-[0.16em] text-cocoa/75 sm:block">
             {hero.edition.map((e) => (
               <li key={e}>{e}</li>
             ))}
@@ -114,7 +114,7 @@ export default function Hero() {
 
         {/* nama varian + panah, di atas lingkaran */}
         <div className="absolute inset-x-0 bottom-[4%] flex flex-col items-center px-5 text-center text-cream">
-          <p className="text-xs font-bold tabular-nums tracking-[0.18em] text-cream/60">
+          <p className="text-xs font-bold tabular-nums tracking-[0.18em] text-cream/70">
             {String(index + 1).padStart(2, "0")} / {String(variants.length).padStart(2, "0")}
           </p>
           <div className="mt-2 flex items-center gap-3 sm:gap-6">
@@ -133,7 +133,7 @@ export default function Hero() {
               “{variant.tagline}”
             </p>
           )}
-          <a href="#varian" className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-cream/55 hover:text-cream">
+          <a href="#varian" className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-cream/70 hover:text-cream">
             {hero.scrollHint} ↓
           </a>
         </div>

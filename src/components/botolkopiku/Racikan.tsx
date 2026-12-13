@@ -34,17 +34,20 @@ export default function Racikan() {
   useEffect(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // section dibuat lebih tinggi; isinya menempel (sticky) selama itu — tanpa pin, tanpa lompatan layout
+      const sec = section.current!;
+      sec.style.height = "calc(100svh + 180vh)";
       const st = ScrollTrigger.create({
-        trigger: section.current,
+        trigger: sec,
         start: "top top",
-        end: () => "+=" + window.innerHeight * 1.8,
-        pin: true,
+        end: "bottom bottom",
         onUpdate: (self) => setActive(Math.min(stepsRef.current - 1, Math.floor(self.progress * stepsRef.current * 0.999))),
       });
       const spin = gsap.to(ring.current, { rotation: 120, svgOrigin: "0 0", ease: "none", scrollTrigger: { trigger: section.current, start: "top bottom", end: "bottom top", scrub: 0.5 } });
       return () => {
         st.kill();
         spin.kill();
+        sec.style.height = "";
       };
     });
     return () => mm.revert();
@@ -54,13 +57,14 @@ export default function Racikan() {
   const ringText = (v.ingredients.join(" ✦ ") + " ✦ ").repeat(steps > 2 ? 3 : 4);
 
   return (
-    <section ref={section} id="racikan" aria-labelledby="racikan-title" className="relative h-[100svh] min-h-[620px] overflow-hidden bg-cream-card/60">
+    <section ref={section} id="racikan" aria-labelledby="racikan-title" className="relative bg-cream-card/60">
+      <div className="sticky top-0 h-[100svh] min-h-[620px] overflow-hidden">
       <div className="mx-auto flex h-full max-w-[1400px] flex-col px-5 pt-20 sm:px-8 sm:pt-24">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-cocoa/60 sm:text-sm">{racikan.eyebrow}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-cocoa/75 sm:text-sm">{racikan.eyebrow}</p>
         <h2 id="racikan-title" className="mt-2 max-w-[14ch] font-display text-[2rem] font-semibold leading-[1.02] tracking-tight sm:text-5xl">
           {racikan.title(steps)}
         </h2>
-        <p className="mt-3 hidden max-w-sm text-cocoa/70 sm:block">{racikan.lede}</p>
+        <p className="mt-3 hidden max-w-sm text-cocoa/75 sm:block">{racikan.lede}</p>
       </div>
 
       {/* lingkaran nama bahan */}
@@ -93,7 +97,7 @@ export default function Racikan() {
       {/* tab bahan */}
       <ol className="absolute inset-x-0 bottom-5 mx-auto flex max-w-[1400px] justify-center gap-6 px-5 sm:bottom-8 sm:gap-12">
         {v.ingredients.map((ing, i) => (
-          <li key={ing} className={`min-w-0 border-t-2 pt-2 text-center transition-colors ${i === current ? "border-cocoa" : "border-cocoa/15 text-cocoa/45"}`}>
+          <li key={ing} className={`min-w-0 border-t-2 pt-2 text-center transition-colors ${i === current ? "border-cocoa" : "border-cocoa/15 text-cocoa/75"}`}>
             <span className="block text-[11px] font-bold uppercase tracking-[0.16em]">
               {String(i + 1).padStart(2, "0")} · {racikan.roles[i] ?? ""}
             </span>
@@ -101,6 +105,7 @@ export default function Racikan() {
           </li>
         ))}
       </ol>
+      </div>
     </section>
   );
 }

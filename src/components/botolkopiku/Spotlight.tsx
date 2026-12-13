@@ -51,7 +51,7 @@ export default function Spotlight() {
 
   const spec = (label: string, value: string) => (
     <div className="border-t border-cocoa/15 pt-3">
-      <dt className="text-xs font-bold uppercase tracking-[0.14em] text-cocoa/55">{label}</dt>
+      <dt className="text-xs font-bold uppercase tracking-[0.14em] text-cocoa/75">{label}</dt>
       <dd className="mt-1 font-semibold">{value}</dd>
     </div>
   );
@@ -86,7 +86,7 @@ export default function Spotlight() {
         <div className="relative px-5 sm:px-8 lg:order-1 lg:col-span-6 lg:px-0">
           {/* judul besar */}
           <div className="flex min-h-[70vh] flex-col justify-center py-12 lg:min-h-dvh">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cocoa/60 sm:text-sm">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cocoa/75 sm:text-sm">
               {spotlight.eyebrow} · No. {String(index + 1).padStart(2, "0")}
             </p>
             <h2 id="varian-title" key={v.id} className="bk-rise mt-4 font-display font-semibold leading-[0.9] tracking-tight">
@@ -111,7 +111,7 @@ export default function Spotlight() {
             </dl>
 
             <fieldset className="mt-9">
-              <legend className="text-xs font-bold uppercase tracking-[0.14em] text-cocoa/55">{spotlight.sizeLabel}</legend>
+              <legend className="text-xs font-bold uppercase tracking-[0.14em] text-cocoa/75">{spotlight.sizeLabel}</legend>
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 {sizes.map((s, i) => (
                   <label key={s} className="cursor-pointer">
@@ -145,7 +145,7 @@ export default function Spotlight() {
                 </a>
               )}
             </div>
-            <p className="mt-4 text-sm text-cocoa/60">* {orderNote}</p>
+            <p className="mt-4 text-sm text-cocoa/75">* {orderNote}</p>
           </div>
         </div>
       </div>

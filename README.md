@@ -2,6 +2,13 @@
 
 Website satu halaman BotolKopiku (partner Ngurmaa). Next.js App Router, Tailwind, three.js, GSAP + Lenis.
 
+Konsep: situs produk premium yang hangat — botol 3D yang berpindah antar section dan berganti label sesuai varian, menu layar penuh, dinding koleksi melengkung, dan pemesanan langsung ke WhatsApp/Instagram.
+
+![Desktop](docs/screenshots/desktop.jpg)
+![Ponsel](docs/screenshots/ponsel.jpg)
+
+Dokumen: [Brief](docs/BRIEF.md) · [Cara dibuat](docs/HOW-WE-MADE.md) · [Prompt](docs/PROMPTS.md) · [Pseudocode](docs/PSEUDOCODE.md)
+
 ## Menjalankan
 
 ```bash
@@ -14,6 +21,8 @@ Buka http://localhost:3000
 ## Mengubah isi
 
 Semua teks, harga, dan warna varian ada di `data/content.ts`.
+
+Foto per varian (opsional): taruh di `public/images/variants/<id-varian>.png` — otomatis dipakai menggantikan botol gambar kode di menu dan koleksi.
 
 ## Pengaturan kontak (WhatsApp & Instagram)
 
