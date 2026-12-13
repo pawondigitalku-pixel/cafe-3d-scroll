@@ -1,18 +1,29 @@
 import Navbar from "@/components/botolkopiku/Navbar";
 import Hero from "@/components/botolkopiku/Hero";
-import Variants from "@/components/botolkopiku/Variants";
+import VariantStory from "@/components/botolkopiku/VariantStory";
 import Prices from "@/components/botolkopiku/Prices";
-import Order from "@/components/botolkopiku/Order";
+import Gallery from "@/components/botolkopiku/Gallery";
+import Contact from "@/components/botolkopiku/Contact";
+import BottleStage from "@/components/botolkopiku/BottleStage";
+import SmoothScroll from "@/components/botolkopiku/SmoothScroll";
+import { getContactSettings } from "@/lib/settings";
 
-export default function Home() {
+// kontak dibaca setiap kali halaman dibuka, supaya perubahan di /pengaturan langsung tampil
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const contact = await getContactSettings();
   return (
     <>
+      <SmoothScroll />
+      <BottleStage />
       <Navbar />
       <main>
-        <Hero />
-        <Variants />
+        <Hero contact={contact} />
+        <VariantStory />
         <Prices />
-        <Order />
+        <Gallery />
+        <Contact contact={contact} />
       </main>
     </>
   );

@@ -1,46 +1,59 @@
-import Image from "next/image";
+import BottleSlot from "./BottleSlot";
 import { brand, hero } from "@/data/content";
+import { instagramProfileUrl, type ContactSettings } from "@/lib/contact";
 
-export default function Hero() {
+export default function Hero({ contact }: { contact: ContactSettings }) {
+  const igUrl = instagramProfileUrl(contact.instagramBotolkopiku);
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:grid-cols-12 lg:gap-12 lg:py-20">
-      <div className="lg:col-span-6">
-        <h1 className="max-w-[14ch] text-balance font-display text-[clamp(2.4rem,11.5vw,2.75rem)] font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:max-w-none lg:text-[3.75rem] xl:text-[4rem]">
-          {hero.title}
-        </h1>
-
-        <p className="mt-5 max-w-md text-pretty text-lg leading-relaxed text-cocoa/75 sm:mt-6 sm:text-xl">
-          {brand.tagline}
-        </p>
-
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a
-            href={hero.primaryCta.href}
-            className="inline-flex items-center justify-center rounded-full bg-cocoa px-7 py-4 text-base font-bold text-cream transition-colors hover:bg-cocoa/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cocoa"
+    <section aria-labelledby="hero-title" className="relative overflow-hidden pt-20 sm:pt-24 lg:min-h-dvh">
+      {/* lingkaran lembut di belakang botol */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-[52%] size-[min(115vw,760px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#fffaf2_0%,rgba(255,250,242,0)_68%)] max-lg:top-[46%]"
+      />
+      <div className="relative mx-auto grid max-w-7xl gap-x-6 px-5 sm:px-8 lg:min-h-[calc(100dvh-6rem)] lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-4 lg:self-center">
+          <h1
+            id="hero-title"
+            className="max-w-[13ch] text-balance font-display text-[clamp(2.5rem,11.5vw,3rem)] font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-[3.4rem] xl:text-[3.9rem]"
           >
-            {hero.primaryCta.label}
-          </a>
-          <a
-            href={brand.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-full border-2 border-cocoa px-7 py-[14px] text-base font-bold text-cocoa transition-colors hover:bg-cocoa hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cocoa"
-          >
-            {hero.secondaryCta.label}
-          </a>
+            {hero.title}
+          </h1>
         </div>
-      </div>
 
-      <div className="lg:col-span-6">
-        <Image
-          src={hero.image.src}
-          alt={hero.image.alt}
-          width={hero.image.width}
-          height={hero.image.height}
-          priority
-          sizes="(min-width: 1152px) 540px, (min-width: 1024px) 50vw, 100vw"
-          className="h-auto w-full rounded-[1.75rem] shadow-[0_24px_48px_-28px_rgba(74,44,32,0.45)] sm:rounded-[2.25rem]"
+        <BottleSlot
+          variant={hero.bottleVariant}
+          mode="spin"
+          ring={hero.ring}
+          eager
+          className="mx-auto my-2 h-[min(54vh,460px)] w-full max-w-[420px] sm:h-[min(58vh,540px)] lg:col-span-4 lg:my-0 lg:h-[min(68vh,640px)] lg:max-w-none"
         />
+
+        <div className="pb-14 pt-4 lg:col-span-4 lg:pt-0 lg:self-end lg:pb-24 lg:pl-8">
+          <p className="max-w-sm text-pretty text-lg leading-relaxed text-cocoa/80 sm:text-xl">{brand.tagline}</p>
+          <div className="mt-7 flex flex-col gap-3 whitespace-nowrap sm:flex-row lg:flex-col xl:flex-row">
+            <a
+              href={hero.primaryCta.href}
+              className="inline-flex items-center justify-center rounded-full bg-cocoa px-6 py-4 text-base font-bold text-cream transition-colors hover:bg-cocoa/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cocoa"
+            >
+              {hero.primaryCta.label}
+            </a>
+            {igUrl && (
+              <a
+                href={igUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center rounded-full border-2 border-cocoa px-6 py-[14px] text-base font-bold transition-colors hover:bg-cocoa hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cocoa"
+              >
+                {hero.secondaryCta.label}
+              </a>
+            )}
+          </div>
+          <p aria-hidden className="mt-10 hidden items-center gap-3 text-sm font-semibold text-cocoa/55 lg:flex">
+            <span className="block h-px w-10 bg-cocoa/30" />
+            {hero.scrollHint}
+          </p>
+        </div>
       </div>
     </section>
   );

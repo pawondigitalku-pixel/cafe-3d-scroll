@@ -22,3 +22,15 @@ body {
 }
 
 ::selection { background: var(--color-cocoa); color: var(--color-cream); }
+
+/* botol 3D aktif → sembunyikan gambar cadangan */
+.has-webgl .bottle-fallback { opacity: 0; }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
