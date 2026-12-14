@@ -11,9 +11,13 @@ Aplikasi saat ini berupa web app (`index.html`). Untuk masuk toko perlu dibungku
 
 - Mode anak: kartu Huruf (A–Z), Angka (1–10), Warna, Bentuk, Hewan. Disentuh, keluar suara bahasa Indonesia
   (memakai suara bawaan perangkat). Permainan tebak dengan 3 pilihan.
-- Ruang orang tua (dikunci soal perkalian): 7 jenis worksheet: menebalkan garis, huruf, angka; berhitung;
-  mencocokkan bayangan; mewarnai; labirin. Dua tingkat (mudah/sedang), judul bisa diubah, isi bisa diacak.
-- Ekspor: unduh PNG/SVG, salin SVG untuk ditempel di Figma, salin gambar untuk ditempel di Canva.
+- Ruang orang tua (dikunci soal perkalian), studio worksheet dengan 10 jenis latihan: menebalkan huruf, angka,
+  garis; berhitung; penjumlahan; cocokkan bayangan; mewarnai; labirin; lanjutkan pola; cari yang berbeda.
+  Tiga tingkat usia (2–3, 4, 5), 6 tema gambar, bahasa Indonesia atau Inggris, 6 warna dan 5 motif halaman.
+- Paket buku: atur jumlah tiap jenis (mis. 100 halaman latihan), lalu jadi satu PDF lengkap dengan cover,
+  halaman nama, daftar isi, dan kunci jawaban. Judul cover dan nama toko bisa diisi; cover bisa pakai gambar sendiri.
+- Isi otomatis dari kalimat ("tema hewan anak 4 tahun, 60 halaman, banyak berhitung"), dibaca di perangkat, tanpa AI.
+- Ekspor satu lembar: unduh PNG/SVG, salin SVG untuk ditempel di Figma, salin gambar untuk ditempel di Canva.
 - Tanpa iklan, tanpa akun, tanpa pembelian dalam aplikasi, tanpa pelacakan. Pengaturan disimpan hanya di perangkat.
 
 Jangan klaim hal di luar daftar ini (mis. "disusun psikolog", "sesuai kurikulum Merdeka") tanpa bukti.
