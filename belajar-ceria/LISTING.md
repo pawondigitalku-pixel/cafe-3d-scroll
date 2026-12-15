@@ -9,15 +9,20 @@ Aplikasi saat ini berupa web app (`index.html`). Untuk masuk toko perlu dibungku
 
 ## Yang sudah ada di aplikasi (batas klaim listing)
 
-- Mode anak: kartu Huruf (A–Z), Angka (1–10), Warna, Bentuk, Hewan. Disentuh, keluar suara bahasa Indonesia
-  (memakai suara bawaan perangkat). Permainan tebak dengan 3 pilihan.
-- Ruang orang tua (dikunci soal perkalian), studio worksheet dengan 10 jenis latihan: menebalkan huruf, angka,
-  garis; berhitung; penjumlahan; cocokkan bayangan; mewarnai; labirin; lanjutkan pola; cari yang berbeda.
-  Tiga tingkat usia (2–3, 4, 5), 6 tema gambar, bahasa Indonesia atau Inggris, 6 warna dan 5 motif halaman.
-- Paket buku: atur jumlah tiap jenis (mis. 100 halaman latihan), lalu jadi satu PDF lengkap dengan cover,
-  halaman nama, daftar isi, dan kunci jawaban. Judul cover dan nama toko bisa diisi; cover bisa pakai gambar sendiri.
-- Isi otomatis dari kalimat ("tema hewan anak 4 tahun, 60 halaman, banyak berhitung"), dibaca di perangkat, tanpa AI.
-- Ekspor satu lembar: unduh PNG/SVG, salin SVG untuk ditempel di Figma, salin gambar untuk ditempel di Canva.
+- Menu Permainan, untuk anak:
+  - Coding Robot: 10 level, anak menyusun panah (atas, bawah, kiri, kanan) supaya robot sampai ke bintang. Melatih urutan dan logika dasar.
+  - Buku Cerita: 4 cerita bergambar asli, 5 halaman tiap cerita. Bisa dibacakan dengan sorotan kata (memakai suara bawaan perangkat).
+  - Tubuhku: 11 bagian tubuh luar dan 5 organ dalam, tiap bagian punya penjelasan singkat dan suara. Ada mode tebak.
+  - Mewarnai: 8 gambar, ketuk untuk menuang warna, 14 warna, batal, simpan sebagai PNG.
+  - Kartu belajar: huruf, angka, warna, bentuk, benda dan hewan, plus permainan tebak gambar.
+- Menu Buat Worksheet, untuk orang tua (dikunci soal perkalian): 10 jenis latihan (menebalkan huruf, angka, garis;
+  berhitung; penjumlahan; cocokkan bayangan; mewarnai; labirin; lanjutkan pola; cari yang berbeda), 3 tingkat usia,
+  6 tema, bahasa Indonesia atau Inggris, 6 warna dan 5 motif halaman, pilihan huruf dan rentang angka yang dilatih.
+- Buku PDF lengkap: cover, halaman nama, daftar isi, latihan, kunci jawaban. Judul, nama toko, dan gambar cover bisa diganti.
+- Asisten worksheet: tulis permintaan dengan kalimat biasa, asisten mengatur buku. Dengan AI saat dibuka di Claude;
+  di tempat lain memakai pembaca kata kunci di perangkat (tanpa AI). Jangan tulis "AI" di listing toko kalau versi toko memakai mode offline.
+- Ekspor satu lembar: PNG/SVG, salin untuk Figma, salin gambar untuk Canva.
+- Bisa dipasang (PWA) dan jalan tanpa internet setelah dibuka sekali. Pembuat PDF perlu internet saat pertama dipakai.
 - Tanpa iklan, tanpa akun, tanpa pembelian dalam aplikasi, tanpa pelacakan. Pengaturan disimpan hanya di perangkat.
 
 Jangan klaim hal di luar daftar ini (mis. "disusun psikolog", "sesuai kurikulum Merdeka") tanpa bukti.
