@@ -28,8 +28,8 @@ const ART = {
   ${[['#FF6B4A',290],['#FFC23D',314],['#3D7BF7',338]].map(([c,x],i)=>`<g transform="translate(${x} ${60+i*6}) rotate(${-14+i*10})"><rect width="20" height="110" rx="5" fill="${c}" stroke="#2b2b2b" stroke-width="3.5"/><path d="M0 0l10-24 10 24z" fill="#F6D7B0" stroke="#2b2b2b" stroke-width="3.5" stroke-linejoin="round"/><path d="M6.5-14l3.5-10 3.5 10z" fill="${c}"/></g>`).join('')}</svg>`
 };
 const GAMEINFO = [
- ['coding', 'Coding Robot', 'Susun panah, bantu robot ambil bintang', '#3D7BF7', 'var(--sky-soft)', () => { const d = store.get('code', 0); return d ? `${d} dari 10 level` : '10 level' }],
- ['cerita', 'Buku Cerita', 'Empat cerita yang bisa dibacakan', '#E3A008', 'var(--sun-soft)', () => '4 buku'],
+ ['coding', 'Coding', 'Robot, warna angka, kode rahasia, salin pola', '#3D7BF7', 'var(--sky-soft)', () => { const d = store.get('code', 0); return d ? `Robot: ${d} dari 10 level` : '4 permainan' }],
+ ['cerita', 'Buku Cerita', 'Lima cerita bergambar yang bisa dibacakan', '#E3A008', 'var(--sun-soft)', () => '5 buku'],
  ['anatomi', 'Tubuhku', 'Kenali bagian tubuh dan organ', '#F2668B', 'var(--pink-soft)', () => '18 bagian'],
  ['mewarnai', 'Mewarnai', 'Ketuk gambar, tuang warna', '#13A38E', 'var(--teal-soft)', () => '9 gambar']
 ];
