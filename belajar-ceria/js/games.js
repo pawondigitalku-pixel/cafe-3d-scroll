@@ -46,7 +46,8 @@ route('permainan', {
     <span><h3>Kartu belajar &amp; tebak gambar</h3><p>Huruf, angka, warna, bentuk, benda</p></span></a>
    <a class="mini" href="#worksheet" style="--c-soft:var(--surface-2)"><span class="ma">${ui('sheet')}</span>
     <span><h3>Untuk orang tua: buat worksheet</h3><p>Buku latihan PDF siap cetak, dibantu asisten AI</p></span></a>
-  </div>`;
+  </div>
+  <p class="powered hub-by">Powered by <b>Pawon Digitalku</b></p>`;
   $$('.mini .ma .ico', v).forEach(s => s.style.cssText = 'width:34px;height:34px');
  }
 });

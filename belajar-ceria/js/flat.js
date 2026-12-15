@@ -118,7 +118,8 @@ function splash() {
   <div class="sp-copy"><svg class="sp-logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#FF6B4A"/><circle cx="23" cy="27" r="4.5" fill="#fff"/><circle cx="41" cy="27" r="4.5" fill="#fff"/><path d="M20 39q12 11 24 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
    <h1 id="spT">Belajar Ceria</h1><p>Bermain, membaca, dan berkarya untuk anak 1 sampai 5 tahun</p>
    <button class="btn sp-go" id="spGo">Mulai main</button>
-   <button class="sp-par" id="spPar">Untuk orang tua: buat worksheet</button></div>`;
+   <button class="sp-par" id="spPar">Untuk orang tua: buat worksheet</button></div>
+  <p class="sp-by">Powered by <b>Pawon Digitalku</b></p>`;
  document.body.appendChild(el); document.body.classList.add('has-splash');
  const close = to => { sessionStorage.setItem('bc_intro', '1'); el.classList.add('out'); document.body.classList.remove('has-splash'); setTimeout(() => el.remove(), 450); if (to) location.hash = to; else document.getElementById('view')?.focus() };
  el.querySelector('#spGo').onclick = () => { close(); BC.say?.('Halo! Ayo kita bermain dan belajar!') };
