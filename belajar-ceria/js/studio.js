@@ -271,7 +271,7 @@ async function askAI(text) {
  const convo = chat.slice(-10, -1).map(c => `${c.who === 'me' ? 'Pengguna' : 'Asisten'}: ${c.text}`).join('\n');
  const input = `${SYS}\n\nPengaturan saat ini (JSON):\n${JSON.stringify(stateObj())}\n\n${convo ? `Percakapan sebelumnya:\n${convo}\n\n` : ''}Permintaan baru dari pengguna:\n${text}`;
  try {
-  const r = await sample(input, { tools, onText: ({ text: t }) => { if (typeof t !== 'string') return; acc = t.startsWith(acc) ? t : acc + t; out.textContent = acc; log().scrollTop = 1e6 } });
+  const r = await sample(input, { tools, cache: false, onText: ({ text: t }) => { if (typeof t !== 'string') return; acc = t.startsWith(acc) ? t : acc + t; out.textContent = acc; log().scrollTop = 1e6 } });
   const final = (r && r.text) || acc || 'Sudah kuatur. Lihat pratinjaunya di sebelah kanan.';
   out.textContent = final; chat.push({ who: 'ai', text: final });
  } catch (e) {
