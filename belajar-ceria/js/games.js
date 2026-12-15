@@ -30,8 +30,8 @@ const ART = {
 const GAMEINFO = [
  ['coding', 'Coding Robot', 'Susun panah, bantu robot ambil bintang', '#3D7BF7', 'var(--sky-soft)', () => { const d = store.get('code', 0); return d ? `${d} dari 10 level` : '10 level' }],
  ['cerita', 'Buku Cerita', 'Empat cerita yang bisa dibacakan', '#E3A008', 'var(--sun-soft)', () => '4 buku'],
- ['anatomi', 'Tubuhku', 'Kenali bagian tubuh dan organ', '#F2668B', 'var(--pink-soft)', () => '16 bagian'],
- ['mewarnai', 'Mewarnai', 'Ketuk gambar, tuang warna', '#13A38E', 'var(--teal-soft)', () => '8 gambar']
+ ['anatomi', 'Tubuhku', 'Kenali bagian tubuh dan organ', '#F2668B', 'var(--pink-soft)', () => '18 bagian'],
+ ['mewarnai', 'Mewarnai', 'Ketuk gambar, tuang warna', '#13A38E', 'var(--teal-soft)', () => '9 gambar']
 ];
 const hello = () => { const h = new Date().getHours(); return h < 11 ? 'Selamat pagi!' : h < 15 ? 'Selamat siang!' : h < 18 ? 'Selamat sore!' : 'Selamat malam!' };
 

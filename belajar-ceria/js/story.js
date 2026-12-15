@@ -3,12 +3,14 @@
 (() => {
 const { $, $$, esc, store, say, hush, ui, route, head, confetti, iconC } = BC;
 const W = '#ffffff', RED = ['#E5484D'];
+const F = BC.FLAT, N = F.C;
+const ground = (b, f) => `<path d="M0 360C120 300 260 300 400 350C520 300 680 296 800 340V500H0Z" fill="${b}"/><path d="M0 420C260 390 520 440 800 410V500H0Z" fill="${f}"/><path d="M0 420C260 390 520 440 800 410" fill="none" stroke="${N.ink}" stroke-width="3.5" stroke-linecap="round"/>`;
 const BG = {
- day: `<rect width="800" height="500" fill="#CDEBFF"/><path d="M0 360Q200 310 400 350T800 340V500H0Z" fill="#A8DB8E"/><path d="M0 420Q260 380 520 420T800 410V500H0Z" fill="#8CCB73"/>`,
- rain: `<rect width="800" height="500" fill="#C9D4E2"/><path d="M0 360Q200 310 400 350T800 340V500H0Z" fill="#9CCB86"/><path d="M0 420Q260 380 520 420T800 410V500H0Z" fill="#82BD6C"/><g stroke="#7B93B5" stroke-width="4" stroke-linecap="round">${Array.from({ length: 34 }, (_, i) => { const x = (i * 97) % 800, y = 130 + (i * 53) % 220; return `<path d="M${x} ${y}l-8 18"/>` }).join('')}</g>`,
- night: `<rect width="800" height="500" fill="#26305F"/>${dots(26, 330, '#fff')}<path d="M0 360Q200 310 400 350T800 340V500H0Z" fill="#3F6E57"/><path d="M0 420Q260 380 520 420T800 410V500H0Z" fill="#335C48"/>`,
- space: `<rect width="800" height="500" fill="#1B2147"/>${dots(60, 500, '#fff')}`,
- sea: `<defs><linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BB8EE"/><stop offset="1" stop-color="#3C88CF"/></linearGradient></defs><rect width="800" height="140" fill="#CDEBFF"/><rect y="130" width="800" height="370" fill="url(#wa)"/><path d="M0 132q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/><path d="M0 455Q400 420 800 455V500H0Z" fill="#F1D7A2"/><g fill="none" stroke="#2E9E6A" stroke-width="10" stroke-linecap="round"><path d="M70 470q-20-30 0-60t0-60"/><path d="M720 470q20-30 0-60t0-50"/><path d="M745 470q-14-24 0-44"/></g>`
+ day: `<rect width="800" height="500" fill="${N.sky}"/>` + ground(N.te, N.te2),
+ rain: `<rect width="800" height="500" fill="#B9CFD3"/>` + ground('#1F7F6E', '#6FAF8B') + `<g stroke="#5E8B9A" stroke-width="4" stroke-linecap="round">${Array.from({ length: 40 }, (_, i) => `<path d="M${(i * 97) % 800} ${(i * 53) % 330}l-8 18"/>`).join('')}</g>`,
+ night: `<rect width="800" height="500" fill="${N.ink}"/>${dots(26, 330, N.cl)}` + ground('#14695C', '#2E8A6F'),
+ space: `<rect width="800" height="500" fill="#082C46"/>${dots(60, 500, N.cl)}`,
+ sea: `<rect width="800" height="140" fill="${N.sky}"/><rect y="130" width="800" height="370" fill="#3E9AB0"/><path d="M0 132q50-14 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0" fill="none" stroke="${N.ink}" stroke-width="3.5"/><path d="M0 440C200 410 500 460 800 430V500H0Z" fill="${N.mu}"/><path d="M0 440C200 410 500 460 800 430" fill="none" stroke="${N.ink}" stroke-width="3.5"/>`
 };
 function dots(n, h, c) { let s = ''; for (let i = 0; i < n; i++) s += `<circle cx="${(i * 137.5) % 800}" cy="${(i * 71.3) % h}" r="${1.5 + (i % 3)}" fill="${c}" opacity=".8"/>`; return s }
 const bub = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-width="3"/>`;
@@ -16,6 +18,7 @@ const RAINBOW = `<defs><linearGradient id="rb" x1="0" y1="0" x2="1" y2="0"><stop
 
 /* item: [icon, x, y, size, fills?, flip?] */
 const BOOKS = [
+ { id: 'energi', t: 'Hemat Energi di Rumah', d: 'Dari matahari sampai lampu di kamar kita', flat: true, pages: F.ENERGY.map(([t, f]) => ['flat', t, f]) },
  { id: 'kiko', t: 'Kiko dan Bola Merah', d: 'Kucing kecil mencari bolanya yang hilang', pages: [
   ['day', 'Ini Kiko, si kucing oranye. Kiko punya bola merah.', [['kucing', 250, 210, 190], ['bola', 480, 320, 100, RED]]],
   ['day', 'Kiko menendang bola. Bola menggelinding jauh sekali!', [['kucing', 90, 240, 160], ['bola', 600, 360, 64, RED]], '<g stroke="#2b2b2b" stroke-width="5" stroke-linecap="round" opacity=".5"><path d="M480 380h80M500 400h60M490 360h50"/></g>'],
@@ -45,25 +48,40 @@ const BOOKS = [
   ['sea', 'Ikan memilih semua warna. Sekarang ia ikan pelangi!', [['kura', 520, 290, 170], ['ikan', 160, 190, 220, ['url(#rb)', '#8D5BE8']]], RAINBOW + bub(470, 200, 16) + bub(500, 160, 10)]
  ] }
 ];
-function sceneSvg([bg, , items, extra = '']) {
- return `<svg viewBox="0 0 800 500" role="img">${BG[bg]}${extra.startsWith('<defs') ? extra : ''}${items.map(([k, x, y, s, f, fl]) => iconC(k, x, y, s, f || undefined, fl)).join('')}${extra.startsWith('<defs') ? '' : extra}</svg>`;
+const ink = str => str.split(BC.INK).join(N.ink);
+function sceneSvg(P, aria = 'role="img"') {
+ const [bg, , items, extra = ''] = P;
+ if (bg === 'flat') return `<svg viewBox="0 0 800 500" ${aria}>${F.DEFS}${items()}</svg>`;
+ const defs = extra.startsWith('<defs') ? extra : '', after = defs ? '' : extra;
+ return `<svg viewBox="0 0 800 500" ${aria}>${F.DEFS}${defs}${BG[bg]}${F.art(ink(items.map(([k, x, y, s, f, fl]) => iconC(k, x, y, s, f || undefined, fl)).join('') + after))}</svg>`;
+}
+/* book cover: big hand-lettered title over a small version of the first scene */
+function coverSvg(b, aria = 'role="img"') {
+ const P = b.pages[0];
+ let art;
+ if (b.flat) art = F.energyCover();
+ else { const [bg, , items, extra = ''] = P; art = BG[bg] + F.art(`<g transform="translate(90 120) scale(.78)">${ink(items.map(([k, x, y, s, f, fl]) => iconC(k, x, y, s, f || undefined, fl)).join('') + (extra.startsWith('<defs') ? '' : extra))}</g>`) + (extra.startsWith('<defs') ? extra : '') }
+ const dark = ['night', 'space'].includes(P[0]), words = b.t.toUpperCase().split(' '), half = Math.ceil(words.length / 2);
+ const l1 = words.slice(0, half).join(' '), l2 = words.slice(half).join(' ');
+ const col = dark ? N.cl : N.ink;
+ return `<svg viewBox="0 0 800 500" ${aria}>${F.DEFS}${art}<g font-family="'Patrick Hand SC','Patrick Hand',cursive" text-anchor="middle" fill="${col}" stroke="${col}" stroke-width="2.4" paint-order="stroke"><text x="400" y="104" font-size="${l1.length > 12 ? 74 : 92}">${esc(l1)}</text><text x="400" y="164" font-size="52">${esc(l2)}</text></g></svg>`;
 }
 let book = null, pg = 0, auto = store.get('autoread', true), gen = 0;
 
 function shelf(v) {
- book = null; hush();
- v.innerHTML = head('Buku Cerita', 'Pilih buku. Ceritanya bisa dibacakan.') + `<div class="shelf">${BOOKS.map((b, i) => `<button class="book" data-b="${i}"><span>${sceneSvg(b.pages[0]).replace('role="img"', 'aria-hidden="true"')}</span><span class="bt"><h2>${b.t}</h2><p>${b.d} · ${b.pages.length} halaman</p></span></button>`).join('')}</div>`;
- $('.shelf', v).onclick = e => { const b = e.target.closest('.book'); if (!b) return; book = BOOKS[+b.dataset.b]; pg = 0; reader(v) };
+ book = null; gen++; hush();
+ v.innerHTML = head('Buku Cerita', 'Pilih buku. Ceritanya bisa dibacakan.') + `<div class="shelf">${BOOKS.map((b, i) => `<button class="book" data-b="${i}"><span>${coverSvg(b, 'aria-hidden="true"')}</span><span class="bt"><h2>${b.t}</h2><p>${b.d} · ${b.pages.length} halaman</p></span></button>`).join('')}</div>`;
+ $('.shelf', v).onclick = e => { const b = e.target.closest('.book'); if (!b) return; book = BOOKS[+b.dataset.b]; pg = -1; reader(v) };
 }
 function reader(v) {
  const tok = ++gen;
  if (pg >= book.pages.length) return theEnd(v);
- const P = book.pages[pg], text = P[1];
+ const cover = pg < 0, P = cover ? null : book.pages[pg], text = cover ? book.t + '.' : P[1];
  let pos = 0; const words = text.split(' ').map(w => { const s = pos; pos += w.length + 1; return `<span class="w" data-s="${s}">${esc(w)}</span>` }).join(' ');
- v.innerHTML = head(book.t, `Halaman ${pg + 1} dari ${book.pages.length}`, `<button class="btn ghost sm" id="toShelf">${ui('book')}Rak buku</button>`) +
- `<div class="reader"><div class="scene turn" aria-label="${esc(text)}">${sceneSvg(P)}</div>
+ v.innerHTML = head(book.t, cover ? 'Sampul' : `Halaman ${pg + 1} dari ${book.pages.length}`, `<button class="btn ghost sm" id="toShelf">${ui('book')}Rak buku</button>`) +
+ `<div class="reader"><div class="scene turn${cover ? ' cover' : ''}" aria-label="${esc(text)}">${cover ? coverSvg(book) : sceneSvg(P)}</div>
   <p class="story-text" id="st">${words}</p>
-  <div class="reader-bar"><button class="icon-btn" id="pv" aria-label="Halaman sebelumnya" ${pg ? '' : 'disabled'}>${ui('back')}</button>
+  <div class="reader-bar"><button class="icon-btn" id="pv" aria-label="Halaman sebelumnya" ${pg >= 0 ? '' : 'disabled'}>${ui('back')}</button>
    <button class="btn" id="rd">${ui('sound')}Bacakan</button>
    <button class="icon-btn" id="nx" aria-label="Halaman berikutnya">${ui('next')}</button></div>
   <div class="dots">${book.pages.map((_, i) => `<i class="${i === pg ? 'on' : ''}"></i>`).join('')}</div>
@@ -78,7 +96,7 @@ function reader(v) {
   });
  };
  $('#rd').onclick = read;
- $('#pv').onclick = () => { if (pg) { pg--; reader(v) } };
+ $('#pv').onclick = () => { if (pg >= 0) { pg--; reader(v) } };
  $('#nx').onclick = () => { pg++; reader(v) };
  $('#toShelf').onclick = () => shelf(v);
  $('#au').onchange = e => { auto = e.target.checked; store.set('autoread', auto); if (auto) read(); else hush() };
@@ -89,7 +107,7 @@ function theEnd(v) {
  v.innerHTML = head(book.t, 'Selesai') + `<div class="the-end"><div class="scene" style="max-width:560px;margin:auto">${sceneSvg(book.pages[book.pages.length - 1])}</div><h2>Tamat</h2><p class="muted">Kamu sudah membaca sampai habis. Hebat!</p>
   <div class="row"><button class="btn" id="again">${ui('reset')}Baca lagi</button><button class="btn ghost" id="other">${ui('book')}Pilih buku lain</button></div></div>`;
  say('Tamat. Kamu hebat sudah membaca sampai habis!');
- $('#again').onclick = () => { pg = 0; reader(v) };
+ $('#again').onclick = () => { pg = -1; reader(v) };
  $('#other').onclick = () => shelf(v);
 }
 route('cerita', { render(v) { gen++; book ? reader(v) : shelf(v) }, leave() { gen++ } });

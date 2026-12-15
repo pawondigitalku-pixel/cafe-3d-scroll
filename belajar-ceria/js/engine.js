@@ -20,10 +20,15 @@ const TYPES={
  warna:{n:['Mewarnai','Coloring'],ins:['Warnai gambar dengan rapi.','Color the picture neatly.']},
  labirin:{n:['Labirin','Maze']},
  pola:{n:['Lanjutkan Pola','Complete the Pattern'],ins:['Apa gambar berikutnya? Gambar di kotak.','What comes next? Draw it in the box.']},
- beda:{n:['Cari yang Berbeda','Spot the Odd One'],ins:['Lingkari satu gambar yang berbeda.','Circle the one that is different.']}
+ beda:{n:['Cari yang Berbeda','Spot the Odd One'],ins:['Lingkari satu gambar yang berbeda.','Circle the one that is different.']},
+ kodewarna:{n:['Coding Warna','Color Coding']},
+ warnaangka:{n:['Warnai Sesuai Angka','Color by Number']},
+ salinpola:{n:['Salin Pola','Copy the Pattern']},
+ arahpanah:{n:['Coding Arah Panah','Arrow Coding']},
+ kodehuruf:{n:['Kode Rahasia','Secret Code']}
 };
 const ORDER=Object.keys(TYPES);
-const BASEW=[{garis:3,warna:3,cocok:2,hitung:2,beda:2,labirin:1,huruf:1,angka:1,pola:1,tambah:0},{garis:2,huruf:3,angka:2,hitung:2,cocok:1,warna:2,labirin:1,pola:1,beda:1,tambah:0},{huruf:3,angka:2,hitung:2,tambah:2,garis:1,cocok:1,warna:1,labirin:1,pola:1,beda:1}];
+const BASEW=[{garis:3,warna:3,cocok:2,hitung:2,beda:2,labirin:1,huruf:1,angka:1,pola:1,tambah:0,kodewarna:1,warnaangka:1,salinpola:1,arahpanah:0,kodehuruf:0},{garis:2,huruf:3,angka:2,hitung:2,cocok:1,warna:2,labirin:1,pola:1,beda:1,tambah:0,kodewarna:1,warnaangka:1,salinpola:1,arahpanah:1,kodehuruf:0},{huruf:3,angka:2,hitung:2,tambah:2,garis:1,cocok:1,warna:1,labirin:1,pola:1,beda:1,kodewarna:1,warnaangka:1,salinpola:1,arahpanah:1,kodehuruf:1}];
 const ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const WORDS={id:['APEL','BOLA','CERI','DADU','EMBER','FOTO','GAJAH','HATI','IKAN','JERUK','KUCING','LAMPU','MOBIL','NANAS','OMBAK','PISANG','','RUMAH','SAPI','TOPI','ULAR','VAS','WORTEL','XILOFON','YOYO','ZEBRA'],
  en:['APPLE','BALL','CAT','DOG','EGG','FISH','GOAT','HAT','IGLOO','JAM','KITE','LION','MOON','NEST','OWL','PIG','QUEEN','ROBOT','SUN','TREE','UMBRELLA','VAN','WHALE','XYLOPHONE','YOYO','ZOO']};
@@ -146,6 +151,70 @@ const GEN={
   return{title:tr('Cari yang Berbeda','Spot the Odd One'),ins:TYPES.beda.ins[L()],body:b,ans:ans.map((a,i)=>`${i+1}) ${tr('ke-','#')}${a}`).join(', ')}}
 };
 
+/* ---- coding & color-by-number generators ---- */
+const CC={merah:['Merah','Red','#e63946'],biru:['Biru','Blue','#2f6fe4'],kuning:['Kuning','Yellow','#ffc400'],hijau:['Hijau','Green','#2bb24c'],oranye:['Oranye','Orange','#ff8a1f'],ungu:['Ungu','Purple','#8e44c9'],pink:['Merah muda','Pink','#ff7eb6'],coklat:['Cokelat','Brown','#8b5a2b'],langit:['Biru muda','Light blue','#9fd3ff'],hitam:['Hitam','Black','#333333']};
+const PIX=[
+ {n:['Hati','Heart'],m:{R:'merah','.':'langit'},g:['.RR..RR.','RRRRRRRR','RRRRRRRR','RRRRRRRR','.RRRRRR.','..RRRR..','...RR...','........']},
+ {n:['Apel','Apple'],m:{R:'merah',G:'hijau',C:'coklat','.':'kuning'},g:['...C.G..','...CGG..','.RRRRRR.','RRRRRRRR','RRRRRRRR','RRRRRRRR','.RRRRRR.','..RR.RR.']},
+ {n:['Ikan','Fish'],m:{O:'oranye',K:'hitam','.':'langit'},g:['........','..OOO..O','.OOOOOOO','OKOOOOOO','OOOOOOOO','.OOOOOOO','..OOO..O','........']},
+ {n:['Bintang','Star'],m:{Y:'kuning','.':'biru'},g:['...YY...','...YY...','YYYYYYYY','.YYYYYY.','..YYYY..','.YYYYYY.','.YY..YY.','YY....YY']},
+ {n:['Rumah','House'],m:{R:'merah',Y:'kuning',B:'biru',C:'coklat','.':'langit'},g:['...RR...','..RRRR..','.RRRRRR.','RRRRRRRR','.YYYYYY.','.YBYYBY.','.YYCCYY.','.YYCCYY.']},
+ {n:['Bunga','Flower'],m:{P:'pink',Y:'kuning',G:'hijau','.':'langit'},g:['..PPP...','.PPYPP..','..PPP...','...G....','...G.GG.','.GGG.G..','...G....','...G....']},
+ {n:['Kupu-kupu','Butterfly'],m:{U:'ungu',K:'hitam',P:'pink','.':'kuning'},g:['UU....UU','UPU..UPU','UUUKKUUU','.UUKKUU.','..UKKU..','.UUKKUU.','UPU..UPU','UU....UU']},
+ {n:['Mobil','Car'],m:{B:'biru',L:'langit',K:'hitam','.':'hijau'},g:['........','..BBBB..','.BLLLLB.','BBBBBBBB','BBBBBBBB','BKKBBKKB','.KK..KK.','........']}
+];
+const badge=(x,y,n,r=11,fill='#fff')=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${fill}" stroke="${INK}" stroke-width="1.6"/>`+tx(x,y+r*.42,String(n),r*1.15,{anc:'middle',w:800});
+function keyRow(B,items,y){/* items: [[num,label,hex]] */const w=B.w/items.length;let s='';
+ items.forEach(([n,l,c],i)=>{const cx=B.x+w*i+w/2;s+=`<circle cx="${f1(cx-34)}" cy="${f1(y)}" r="14" fill="${c}" stroke="${INK}" stroke-width="1.6"/>`+tx(cx-34,y+5.5,String(n),15,{anc:'middle',w:800,fill:c==='#333333'||c==='#2f6fe4'||c==='#8e44c9'?'#fff':INK})+tx(cx-14,y+5.5,l,items.length>4?12.5:14.5,{w:700})});
+ return s}
+const ARW={u:'M0 7V-7M-6-1l6-6 6 6',d:'M0-7V7M-6 1l6 6 6-6',l:'M7 0H-7M-1-6l-6 6 6 6',r:'M-7 0H7M1-6l6 6-6 6'};
+const arrowBox=(x,y,k,s=30)=>`<rect x="${f1(x)}" y="${f1(y)}" width="${s}" height="${s}" rx="7" fill="#fff" stroke="${INK}" stroke-width="1.6"/><path transform="translate(${f1(x+s/2)} ${f1(y+s/2)}) scale(${(s/30).toFixed(2)})" d="${ARW[k]}" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+const CODEW={id:[['BOLA','BUKU','IKAN','MATA','KAKI','TOPI','ROTI','SUSU','KUDA','BAJU','SAPI','MEJA','BUAH','RODA','NASI','PENA'],['KUCING','RUMAH','BUNGA','LAMPU','PISANG','JERUK','MOBIL','BURUNG','KURSI','BINTANG']],
+ en:[['BALL','BOOK','FISH','CAKE','TREE','MILK','DUCK','FROG','STAR','MOON','BIRD','SHOE'],['APPLE','HOUSE','TRAIN','BREAD','CLOUD','HORSE','TIGER','LEMON']]};
+Object.assign(GEN,{
+ kodewarna(c){const B=box(),nc=[2,3,4][c.age],n=[4,6,9][c.age],cols=shuffle(['merah','biru','kuning','hijau','oranye','ungu','pink'],c.r).slice(0,nc),ics=themeIc();let b='';
+  b+=`<rect x="${B.x}" y="${B.y}" width="${B.w}" height="56" rx="16" fill="none" stroke="#dfe5f3" stroke-width="2"/>`+keyRow(B,cols.map((k,i)=>[i+1,CC[k][L()],CC[k][2]]),B.y+28);
+  const per=n===4?2:3,rowsN=Math.ceil(n/per),cw=B.w/per,ch=(B.h-76)/rowsN,sz=Math.min(cw,ch)-52;
+  for(let j=0;j<n;j++){const x=B.x+(j%per)*cw,y=B.y+76+Math.floor(j/per)*ch,k=ics[(j+c.i)%ics.length],code=1+Math.floor(c.r()*nc);
+   b+=icon(k,x+cw/2-sz/2,y+6,sz)+badge(x+cw/2,y+sz+26,code,15)}
+  return{title:tr('Coding Warna','Color Coding'),ins:tr('Warnai tiap gambar sesuai kode warnanya.','Color each picture using its color code.'),body:b}},
+ warnaangka(c){const B=box(),A=PIX[(c.i+Math.floor(c.r()*PIX.length))%PIX.length],chars=[...new Set(A.g.join(''))],num=Object.fromEntries(chars.map((ch,i)=>[ch,i+1]));let b='';
+  const items=chars.map(ch=>[num[ch],CC[A.m[ch]][L()],CC[A.m[ch]][2]]);
+  b+=`<rect x="${B.x}" y="${B.y}" width="${B.w}" height="${items.length>4?92:56}" rx="16" fill="none" stroke="#dfe5f3" stroke-width="2"/>`;
+  if(items.length>4){b+=keyRow(B,items.slice(0,3),B.y+28)+keyRow(B,items.slice(3),B.y+64)}else b+=keyRow(B,items,B.y+28);
+  const top=B.y+(items.length>4?108:72),cs=Math.min((B.w-20)/8,(B.h-(top-B.y)-10)/8),ox=B.x+(B.w-cs*8)/2;
+  A.g.forEach((row,yy)=>[...row].forEach((ch,xx)=>{const x=ox+xx*cs,y=top+yy*cs;b+=`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(cs)}" height="${f1(cs)}" fill="#fff" stroke="${INK}" stroke-width="1.3"/>`+tx(x+cs/2,y+cs/2+6,String(num[ch]),17,{anc:'middle',w:700,fill:'#777'})}));
+  return{title:tr('Warnai Sesuai Angka','Color by Number'),ins:tr(`Warnai kotak sesuai angkanya. Gambar apa yang muncul?`,`Color each square by its number. What picture appears?`),body:b,ans:A.n[L()]}},
+ salinpola(c){const B=box(),g=[3,4,5][c.age],pairs=[3,3,4][c.age],[ac]=COLORS[P.color],rh=B.h/pairs,cs=Math.min((rh-26)/g,(B.w/2-60)/g);let b='';
+  for(let k=0;k<pairs;k++){const y=B.y+k*rh+(rh-cs*g)/2,lx=B.x+B.w/4-cs*g/2,rx=B.x+B.w*3/4-cs*g/2;
+   const on=[];for(let q=0;q<g*g;q++)on.push(c.r()<(c.age===0?.34:.42));if(!on.some(Boolean))on[0]=true;
+   for(let q=0;q<g*g;q++){const xx=q%g,yy=Math.floor(q/g);
+    b+=`<rect x="${f1(lx+xx*cs)}" y="${f1(y+yy*cs)}" width="${f1(cs)}" height="${f1(cs)}" fill="${on[q]?ac:'#fff'}" stroke="${INK}" stroke-width="1.5"/>`+`<rect x="${f1(rx+xx*cs)}" y="${f1(y+yy*cs)}" width="${f1(cs)}" height="${f1(cs)}" fill="#fff" stroke="${INK}" stroke-width="1.5"/>`}
+   b+=`<path d="M${f1(B.x+B.w/2-22)} ${f1(y+cs*g/2)}H${f1(B.x+B.w/2+18)}M${f1(B.x+B.w/2+8)} ${f1(y+cs*g/2-10)}l10 10-10 10" fill="none" stroke="#9a9a9a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`}
+  return{title:tr('Salin Pola','Copy the Pattern'),ins:tr('Warnai kotak di kanan sama persis dengan pola di kiri.','Color the right grid to match the left one.'),body:b}},
+ arahpanah(c){const B=box(),g=c.age===2?5:4,len=c.age===2?[5,7]:[3,4],ncode=3,ics=shuffle(themeIc(),c.r);let b='',tries=0;
+  const start=[g-1,0],used=new Set([start+'']),codes=[],place={};
+  while(codes.length<ncode&&tries++<400){let p=start.slice(),seq=[],seen=new Set([p+'']);const L0=len[0]+Math.floor(c.r()*(len[1]-len[0]+1));
+   for(let s=0;s<L0;s++){const opts=[['u',-1,0],['d',1,0],['l',0,-1],['r',0,1]].filter(([,dy,dx])=>{const y=p[0]+dy,x=p[1]+dx;return y>=0&&x>=0&&y<g&&x<g&&!seen.has([y,x]+'')});if(!opts.length)break;const[k,dy,dx]=opts[Math.floor(c.r()*opts.length)];p=[p[0]+dy,p[1]+dx];seen.add(p+'');seq.push(k)}
+   if(seq.length<len[0]||used.has(p+''))continue;used.add(p+'');place[p+'']=ics[codes.length];codes.push({seq,end:p})}
+  let di=codes.length;for(let q=0;q<g*g&&di<Math.min(ics.length,codes.length+2);q++){const yy=Math.floor(c.r()*g),xx=Math.floor(c.r()*g);if(!used.has([yy,xx]+'')){used.add([yy,xx]+'');place[[yy,xx]+'']=ics[di++]}}
+  const cs=Math.min(64,(B.h*.52)/g),ox=B.x+(B.w-cs*g)/2,oy=B.y+8;
+  for(let yy=0;yy<g;yy++)for(let xx=0;xx<g;xx++){const x=ox+xx*cs,y=oy+yy*cs,k=place[[yy,xx]+''];b+=`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(cs)}" height="${f1(cs)}" fill="#fff" stroke="${INK}" stroke-width="1.5"/>`+(k?icon(k,x+cs*.12,y+cs*.12,cs*.76):'')}
+  b+=`<path d="${star(ox+cs/2,oy+(g-.5)*cs+2,cs*.34,cs*.15)}" fill="#ffc400" stroke="${INK}" stroke-width="1.6"/>`;
+  const ty=oy+cs*g+30,rh=(B.y+B.h-ty)/ncode,as=Math.min(30,(B.w-200)/7-6);
+  codes.forEach((cd,i)=>{const y=ty+i*rh;b+=tx(B.x+4,y+as/2+6,tr(`Kode ${i+1}`,`Code ${i+1}`),15,{w:800});cd.seq.forEach((k,j)=>b+=arrowBox(B.x+78+j*(as+6),y,k,as));
+   b+=`<rect x="${f1(B.x+B.w-110)}" y="${f1(y-8)}" width="104" height="${as+16}" rx="12" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="6 5"/>`});
+  return{title:tr('Coding Arah Panah','Arrow Coding'),ins:tr('Mulai dari bintang, ikuti panah. Gambar yang kamu temukan di kotak.','Start at the star and follow the arrows. Draw what you find in the box.'),body:b,ans:codes.map((cd,i)=>`${i+1}) ${nm(place[cd.end+''])}`).join(', ')}},
+ kodehuruf(c){const B=box(),pool=CODEW[P.lang][c.age===2?1:0].concat(c.age===2?CODEW[P.lang][0]:[]),nw=c.age===2?4:3,words=[],letters=new Set();
+  for(const w of shuffle(pool,c.r)){const nl=new Set([...letters,...w]);if(nl.size>10)continue;words.push(w);w.split('').forEach(ch=>letters.add(ch));if(words.length>=nw)break}
+  const keyL=shuffle([...letters],c.r),num=Object.fromEntries(keyL.map((ch,i)=>[ch,i+1])),[ac,tint]=COLORS[P.color],kw=Math.min(46,B.w/keyL.length);let b='';
+  const kx=B.x+(B.w-kw*keyL.length)/2;keyL.forEach((ch,i)=>{const x=kx+i*kw;b+=`<rect x="${f1(x)}" y="${B.y}" width="${f1(kw)}" height="36" fill="${tint}" stroke="${INK}" stroke-width="1.5"/><rect x="${f1(x)}" y="${B.y+36}" width="${f1(kw)}" height="40" fill="#fff" stroke="${INK}" stroke-width="1.5"/>`+tx(x+kw/2,B.y+24,String(i+1),17,{anc:'middle',w:800,fill:ac})+tx(x+kw/2,B.y+65,ch,22,{anc:'middle',w:800})});
+  const top=B.y+110,rh=(B.h-110)/words.length,ml=Math.max(...words.map(w=>w.length)),bs=Math.min(40,(B.w/2-36)/ml-5);
+  words.forEach((w,i)=>{const y=top+i*rh+rh/2-bs;[...w].forEach((ch,j)=>{const x=B.x+j*(bs+5);b+=`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(bs)}" height="${f1(bs)}" rx="8" fill="${tint}" stroke="${INK}" stroke-width="1.4"/>`+tx(x+bs/2,y+bs/2+7,String(num[ch]),19,{anc:'middle',w:800})});
+   const ax=B.x+B.w/2+10;b+=tx(B.x+B.w/2-12,y+bs/2+8,'=',24,{anc:'middle',w:800});[...w].forEach((_,j)=>b+=`<rect x="${f1(ax+j*(bs+5))}" y="${f1(y)}" width="${f1(bs)}" height="${f1(bs)}" rx="8" fill="#fff" stroke="${INK}" stroke-width="1.4"/>`)});
+  return{title:tr('Kode Rahasia','Secret Code'),ins:tr('Ganti tiap angka dengan hurufnya. Kata apa itu?','Swap each number for its letter. What is the word?'),body:b,ans:words.join(', ')}}
+});
+
 /* maze */
 function maze(cols,rows,r){const c=[...Array(rows)].map(()=>[...Array(cols)].map(()=>({n:1,e:1,s:1,w:1,v:0})));const st=[[0,0]];c[0][0].v=1;
  while(st.length){const[cy,cx]=st[st.length-1],nb=[[-1,0,'n','s'],[0,1,'e','w'],[1,0,'s','n'],[0,-1,'w','e']].map(([dy,dx,a,o])=>[cy+dy,cx+dx,a,o]).filter(([y,x])=>y>=0&&x>=0&&y<rows&&x<cols&&!c[y][x].v);
@@ -219,6 +288,6 @@ async function saveFile(filename,blob,msgEl){const dl=await BC.cap('downloads');
  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.append(a);a.click();a.remove();msgEl.textContent='Mengunduh '+filename}catch{msgEl.textContent='Unduhan tidak tersedia di sini.'}}
 function loadScript(src){return new Promise((r,j)=>{if(window.jspdf)return r();const s=document.createElement('script');s.src=src;s.onload=r;s.onerror=()=>j(new Error('load'));document.head.append(s)})}
 const slug=()=>(P.title||defTitle()).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'worksheet';
-Object.assign(BC.ws={},{W,H,COLORS,CNAME,MOTIF,AGES,THEMES,TYPES,ORDER,BASEW,ABC,P,distribute,frame,GEN,pageFor,buildBook,defTitle,raster,toBlob,saveFile,loadScript,slug,rng,letterSet,numMax,
+Object.assign(BC.ws={},{PIX,CC,CODEW,W,H,COLORS,CNAME,MOTIF,AGES,THEMES,TYPES,ORDER,BASEW,ABC,P,distribute,frame,GEN,pageFor,buildBook,defTitle,raster,toBlob,saveFile,loadScript,slug,rng,letterSet,numMax,
  setCoverImg:v=>{coverImg=v},getCoverImg:()=>coverImg,save:()=>store.set('pk',P)});
 })();

@@ -9,14 +9,18 @@ Aplikasi saat ini berupa web app (`index.html`). Untuk masuk toko perlu dibungku
 
 ## Yang sudah ada di aplikasi (batas klaim listing)
 
+- Layar pembuka bergambar (muncul sekali tiap sesi), dengan tombol Mulai main dan jalan pintas untuk orang tua.
 - Menu Permainan, untuk anak:
-  - Coding Robot: 10 level, anak menyusun panah (atas, bawah, kiri, kanan) supaya robot sampai ke bintang. Melatih urutan dan logika dasar.
-  - Buku Cerita: 4 cerita bergambar asli, 5 halaman tiap cerita. Bisa dibacakan dengan sorotan kata (memakai suara bawaan perangkat).
-  - Tubuhku: 11 bagian tubuh luar dan 5 organ dalam, tiap bagian punya penjelasan singkat dan suara. Ada mode tebak.
-  - Mewarnai: 8 gambar, ketuk untuk menuang warna, 14 warna, batal, simpan sebagai PNG.
+  - Coding, 4 mode: Jalan Robot (10 level, susun panah supaya robot sampai ke bintang), Warna Angka (8 gambar piksel,
+    warnai sesuai kode angka), Kode Rahasia (26 kata, pecahkan kode angka jadi huruf), Salin Pola (pola makin besar tiap level).
+  - Buku Cerita: 5 cerita bergambar asli bergaya gambar tangan, masing-masing dengan sampul (termasuk Hemat Energi di Rumah, 6 halaman). Bisa dibacakan dengan sorotan kata (memakai suara bawaan perangkat).
+  - Tubuhku: 11 bagian tubuh luar dan 7 organ dalam yang bentuknya mengikuti bentuk asli (otak, paru-paru, jantung, hati,
+    lambung, usus halus, usus besar), tiap bagian punya penjelasan singkat dan suara. Ada mode tebak.
+  - Mewarnai: 9 gambar dalam format lembar Ayo Mewarnai (kolom nama dan kelas), ketuk untuk menuang warna, 14 warna, batal, simpan sebagai PNG.
   - Kartu belajar: huruf, angka, warna, bentuk, benda dan hewan, plus permainan tebak gambar.
-- Menu Buat Worksheet, untuk orang tua (dikunci soal perkalian): 10 jenis latihan (menebalkan huruf, angka, garis;
-  berhitung; penjumlahan; cocokkan bayangan; mewarnai; labirin; lanjutkan pola; cari yang berbeda), 3 tingkat usia,
+- Menu Buat Worksheet, untuk orang tua (dikunci soal perkalian): 15 jenis latihan (menebalkan huruf, angka, garis;
+  berhitung; penjumlahan; cocokkan bayangan; mewarnai; labirin; lanjutkan pola; cari yang berbeda; coding warna;
+  warnai sesuai angka; salin pola; coding arah panah; kode rahasia), 3 tingkat usia,
   6 tema, bahasa Indonesia atau Inggris, 6 warna dan 5 motif halaman, pilihan huruf dan rentang angka yang dilatih.
 - Buku PDF lengkap: cover, halaman nama, daftar isi, latihan, kunci jawaban. Judul, nama toko, dan gambar cover bisa diganti.
 - Asisten worksheet: tulis permintaan dengan kalimat biasa, asisten mengatur buku. Dengan AI saat dibuka di Claude;

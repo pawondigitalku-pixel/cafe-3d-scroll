@@ -188,6 +188,37 @@ dialog::backdrop{background:rgb(20 22 40/.45);backdrop-filter:blur(3px)}
 .goal{display:flex;gap:10px;align-items:center;font-weight:700}
 .goal svg{width:34px;height:34px;flex:none}
 @media (max-width:980px){.code-wrap{grid-template-columns:1fr}.board{max-width:460px}}
+.cmodes{margin-bottom:18px;max-width:640px}
+/* color by number */
+.pix{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;aspect-ratio:1;max-width:520px;margin:auto;padding:8px;background:#fff;border-radius:var(--r3);box-shadow:var(--sh1)}
+.px{border:1.5px solid #d9d2c5;border-radius:6px;background:#fff;font:700 clamp(12px,2.2vw,17px) var(--fh);color:#8a8174;padding:0;transition:background .2s}
+.px.done{color:transparent;border-color:rgb(0 0 0/.12)}
+.ckey{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.ck{display:flex;align-items:center;gap:8px;border:2px solid transparent;background:var(--surface-2);border-radius:14px;padding:6px 10px 6px 6px;font-weight:700;font-size:14px;color:var(--ink);text-align:left}
+.ck b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font:700 16px var(--fh);text-shadow:0 1px 2px rgb(0 0 0/.45);box-shadow:inset 0 0 0 2px rgb(0 0 0/.12)}
+.ck[aria-pressed=true]{border-color:var(--ink);background:var(--surface)}
+/* secret code */
+.secret{max-width:760px;margin:auto;display:grid;gap:14px;background:var(--surface);border-radius:var(--r3);box-shadow:var(--sh1);padding:22px}
+.skey{display:flex;flex-wrap:wrap;gap:8px}
+.sk{width:64px;border:0;border-radius:14px;background:var(--sky-soft);display:grid;padding:0;overflow:hidden;box-shadow:0 3px 0 rgb(0 0 0/.08)}
+.sk i{font:700 15px var(--fh);font-style:normal;background:var(--sky);color:#fff;padding:3px 0}
+.sk b{font:700 26px var(--fh);color:var(--ink);padding:6px 0 8px}
+.sk:active{transform:translateY(2px)}
+.scode{display:flex;flex-wrap:wrap;gap:10px}
+.sslot{width:66px;display:grid;justify-items:center;gap:6px}
+.sslot i{font:700 20px var(--fh);font-style:normal;color:var(--muted)}
+.sslot b{width:62px;height:66px;border:2.5px dashed #cfc6b6;border-radius:14px;display:grid;place-items:center;font:700 34px var(--fh);color:var(--ink);background:var(--bg)}
+.sslot.now i{color:var(--ink)}.sslot.now b{border:3px solid var(--sun);background:#FFF5D6}
+.sslot.done b{border:2.5px solid var(--teal);background:var(--teal-soft)}
+.sres:empty{display:none}.sres svg{width:110px;height:110px;animation:pop .4s}
+/* copy pattern */
+.copy{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,30px);flex-wrap:wrap}
+.copy h3{text-align:center;margin-bottom:8px}
+.pgrid{--g:3;display:grid;grid-template-columns:repeat(var(--g),1fr);gap:4px;width:min(300px,40vw);aspect-ratio:1;padding:6px;background:#fff;border-radius:16px;box-shadow:var(--sh1)}
+.pgrid .pc{border:1.5px solid #d9d2c5;border-radius:8px;background:#fff;padding:0;transition:background .15s}
+.pgrid .pc.on{background:var(--pc);border-color:rgb(0 0 0/.15)}
+.copy-arrow{width:36px;height:36px;color:var(--muted)}
+@media (max-width:600px){.pgrid{width:min(300px,82vw)}.copy-arrow{transform:rotate(90deg)}.sk{width:54px}.sslot{width:52px}.sslot b{width:50px;height:56px;font-size:28px}}
 
 /* ---------- story ---------- */
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
@@ -198,10 +229,10 @@ dialog::backdrop{background:rgb(20 22 40/.45);backdrop-filter:blur(3px)}
 .book h2{font-size:20px}
 .book p{color:var(--muted);font-weight:600;font-size:14px}
 .reader{max-width:900px;margin:auto}
-.scene{border-radius:var(--r3);overflow:hidden;box-shadow:var(--sh2);background:#cfe9ff}
+.scene{border-radius:var(--r3);overflow:hidden;box-shadow:var(--sh2);background:#CFE7E8;border:3px solid #0B3B5C}
 .scene svg{display:block;width:100%;height:auto}
 .scene.turn{animation:pop .35s}
-.story-text{font:600 clamp(22px,3vw,30px)/1.4 var(--fh);text-align:center;margin:22px auto 6px;max-width:760px;min-height:2.8em}
+.story-text{font:400 clamp(26px,3.4vw,36px)/1.3 'Patrick Hand',var(--fh);color:#0B3B5C;text-align:center;margin:22px auto 6px;max-width:760px;min-height:2.8em}
 .story-text .w{border-radius:8px;padding:0 2px;transition:background .1s}
 .story-text .w.on{background:var(--sun-soft);box-shadow:0 0 0 2px var(--sun)}
 .reader-bar{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
@@ -224,7 +255,8 @@ dialog::backdrop{background:rgb(20 22 40/.45);backdrop-filter:blur(3px)}
 .figure [data-p]:focus-visible{outline:none}
 .figure [data-p]:focus-visible .hl{opacity:1}
 .figure .organs{transition:opacity .25s}
-.figure.inside .shirt{opacity:.28}
+.figure.inside .shirt{opacity:.07}
+.figure:not(.inside) .cavity{display:none}
 .figure:not(.inside) .organs{opacity:0;pointer-events:none}
 .figure.inside .outer-only{pointer-events:none;opacity:.45}
 .info{display:grid;gap:14px}
@@ -349,3 +381,21 @@ dialog::backdrop{background:rgb(20 22 40/.45);backdrop-filter:blur(3px)}
  .story-text{margin-top:16px}
  .reader-bar .btn{min-width:0}
 }
+
+/* ---------- opening screen ---------- */
+.splash{position:fixed;inset:0;z-index:90;background:#CFE7E8;display:grid;grid-template-rows:1fr;overflow:hidden;transition:opacity .45s,transform .45s}
+.splash.out{opacity:0;transform:scale(1.03);pointer-events:none}
+.splash .sp-art{position:absolute;inset:0}
+.splash .sp-art svg{width:100%;height:100%;display:block}
+.splash .sp-copy{position:relative;align-self:start;justify-self:center;text-align:center;padding:clamp(28px,7vh,72px) 20px 0;display:grid;justify-items:center;gap:10px;color:#0B3B5C}
+.sp-logo{width:58px;height:58px;filter:drop-shadow(0 4px 0 rgb(11 59 92/.18))}
+.splash h1{font:400 clamp(52px,9vw,104px)/.95 'Patrick Hand SC','Patrick Hand',var(--fh);letter-spacing:.02em;-webkit-text-stroke:2.5px #0B3B5C;color:#0B3B5C}
+.splash p{font:400 clamp(20px,2.6vw,27px)/1.25 'Patrick Hand',var(--fb);max-width:30ch}
+.sp-go{margin-top:8px;font-size:21px;padding:14px 34px;background:#D9722A;box-shadow:0 5px 0 #0B3B5C;border:3px solid #0B3B5C}
+.sp-go:hover{background:#c8641f}
+.sp-par{border:0;background:rgb(253 251 242/.85);border-radius:999px;padding:7px 14px;font:700 14px var(--fb);color:#0B3B5C;text-decoration:underline;text-underline-offset:3px}
+body.has-splash{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.splash{transition:none}}
+.run-row{flex-wrap:wrap}
+.secret .run-row .btn,#cbody>.run-row .btn{flex:0 0 auto}
+#cbody>.msg{margin:16px 0 10px}
