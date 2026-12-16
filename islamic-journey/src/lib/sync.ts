@@ -1,6 +1,7 @@
 "use client";
 
 import { getData, normalize, setData, type AppData } from "./store";
+import { decideSync } from "./sync-decide";
 
 const META = "ij:sync";
 
@@ -20,6 +21,7 @@ export function syncMeta(): SyncMeta | null {
 
 function saveMeta(syncedAt: number) {
   localStorage.setItem(META, JSON.stringify({ syncedAt, at: Date.now() }));
+  window.dispatchEvent(new Event("ij:synced"));
 }
 
 async function call(token: string, init?: RequestInit) {
@@ -39,27 +41,25 @@ export type SyncResult = "pulled" | "pushed" | "same";
  * Bila perangkat ini belum berubah sejak sinkron terakhir dan cloud lebih baru, data cloud dipakai;
  * selain itu data perangkat ini diunggah.
  */
-export async function syncNow(token: string): Promise<SyncResult> {
+let inFlight: Promise<SyncResult> | null = null;
+
+export function syncNow(token: string): Promise<SyncResult> {
+  inFlight ??= runSync(token).finally(() => (inFlight = null));
+  return inFlight;
+}
+
+async function runSync(token: string): Promise<SyncResult> {
   const local = getData();
   const meta = syncMeta();
   const res: { data: unknown } = await call(token);
   const remote = res.data ? normalize(res.data) : null;
 
-  if (remote) {
-    // Perangkat baru: utamakan data cloud agar cadangan tidak tertimpa data kosong.
-    if (!meta) {
-      setData(remote, { touch: false });
-      saveMeta(remote.updatedAt);
-      return "pulled";
-    }
-    const localChanged = local.updatedAt > meta.syncedAt;
-    const remoteChanged = remote.updatedAt > meta.syncedAt;
-    if (!localChanged && !remoteChanged) return "same";
-    if (remoteChanged && (!localChanged || remote.updatedAt > local.updatedAt)) {
-      setData(remote, { touch: false });
-      saveMeta(remote.updatedAt);
-      return "pulled";
-    }
+  const action = decideSync(local.updatedAt, remote?.updatedAt ?? null, meta?.syncedAt ?? null);
+  if (action === "same") return "same";
+  if (action === "pull" && remote) {
+    setData(remote, { touch: false });
+    saveMeta(remote.updatedAt);
+    return "pulled";
   }
   await call(token, { method: "PUT", body: JSON.stringify({ data: local }) });
   saveMeta(local.updatedAt);

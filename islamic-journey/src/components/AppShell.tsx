@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
 import { useData } from "@/lib/store";
 import { PrayerNotifier } from "./PrayerNotifier";
+import { SyncAgent } from "./SyncAgent";
 import { NAV, MORE } from "@/lib/nav";
 
 function isActive(path: string, href: string) {
@@ -128,6 +129,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </ul>
       </nav>
       <PrayerNotifier />
+      <SyncAgent />
     </div>
   );
 }

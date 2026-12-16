@@ -9,6 +9,7 @@ import { TOTAL_AYAH } from "@/lib/quran";
 import { usePremium } from "@/components/Premium";
 import { Icon } from "@/components/Icon";
 import { dateKey } from "@/lib/hijri";
+import { OfflineQuran } from "@/components/OfflineQuran";
 
 function fold(s: string) {
   return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
@@ -170,6 +171,9 @@ export function QuranIndex() {
             ))}
           </ul>
         )}
+      </Section>
+      <Section className="pt-8">
+        <OfflineQuran />
       </Section>
     </div>
   );

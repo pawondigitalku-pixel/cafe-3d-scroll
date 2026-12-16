@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { setData, update, useData, useHydrated } from "@/lib/store";
 import { METHODS, type MethodId } from "@/lib/prayer";
 import { QARI_NAMES } from "@/lib/quran";
@@ -262,11 +262,28 @@ function NotifySettings() {
   );
 }
 
+function useSyncMeta() {
+  const raw = useSyncExternalStore(
+    (l) => {
+      window.addEventListener("ij:synced", l);
+      window.addEventListener("storage", l);
+      return () => {
+        window.removeEventListener("ij:synced", l);
+        window.removeEventListener("storage", l);
+      };
+    },
+    () => localStorage.getItem("ij:sync"),
+    () => null,
+  );
+  return raw ? syncMeta() : null;
+}
+
 function SyncRow() {
   const { user, session, premium, configured } = useAuth();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
-  const meta = syncMeta();
+  const { settings } = useData();
+  const meta = useSyncMeta();
 
   if (!configured) return null;
   if (!user || !premium) {
@@ -304,7 +321,13 @@ function SyncRow() {
         </button>
       </div>
       {msg && <p role="status" className="text-sm mt-2">{msg}</p>}
-      <p className="text-xs text-ink-2 mt-2">Bila dua perangkat diubah sebelum sinkron, data yang paling akhir diubah yang dipakai.</p>
+      <Toggle
+        label="Sinkronkan otomatis"
+        hint="Saat aplikasi dibuka, saat kembali daring, dan sesaat setelah ada perubahan."
+        checked={settings.autoSync}
+        onChange={(v) => update((d) => void (d.settings.autoSync = v))}
+      />
+      <p className="text-xs text-ink-2">Bila dua perangkat diubah sebelum sinkron, data yang paling akhir diubah yang dipakai.</p>
     </Row>
   );
 }

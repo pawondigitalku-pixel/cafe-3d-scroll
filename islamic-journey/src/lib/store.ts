@@ -21,6 +21,7 @@ export interface AppData {
     qari: string;
     notify: boolean;
     notifyBeforeMin: number;
+    autoSync: boolean;
     language: "id";
   };
   quran: {
@@ -89,6 +90,7 @@ export const DEFAULT_DATA: AppData = {
     qari: "05",
     notify: false,
     notifyBeforeMin: 0,
+    autoSync: true,
     language: "id",
   },
   quran: {

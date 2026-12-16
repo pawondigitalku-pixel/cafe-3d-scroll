@@ -34,6 +34,8 @@ Status bayar hanya dipercaya dari webhook terverifikasi. Tafsir dan sinkronisasi
 | Akun: daftar, masuk, lupa/reset sandi, aktivasi lisensi, status pembelian | Selesai |
 | Bantuan, ketentuan, privasi, halaman luring, ikon PWA | Selesai (ketentuan & privasi berstatus draf) |
 | Jurnal pribadi | Versi awal (Phase 2) |
+| Sinkronisasi otomatis antarperangkat (saat dibuka, kembali daring, 15 detik setelah perubahan) | Selesai (Phase 2) |
+| Unduh semua surah untuk dibaca luring | Selesai (Phase 2) |
 | Belajar Islam | Placeholder, menunggu materi yang ditinjau (Phase 2) |
 
 ## Wajib sebelum rilis
