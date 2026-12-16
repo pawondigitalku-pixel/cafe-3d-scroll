@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase-browser";
+import { disablePush } from "@/lib/push-client";
 
 interface AuthState {
   configured: boolean;
@@ -80,6 +81,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       premium,
       refreshPremium,
       signOut: async () => {
+        // Pengingat push terikat ke akun: lepaskan dari perangkat ini sebelum keluar.
+        await disablePush(session?.access_token).catch(() => {});
         await supabase?.auth.signOut();
       },
     }),

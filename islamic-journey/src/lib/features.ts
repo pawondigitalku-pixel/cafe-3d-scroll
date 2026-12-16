@@ -11,6 +11,7 @@ export const PREMIUM = {
   ramadan: "Ramadan Center",
   journal: "Jurnal pribadi",
   sync: "Sinkronisasi dan cadangan cloud",
+  push: "Pengingat salat saat aplikasi tertutup",
 } as const;
 
 export type PremiumFeature = keyof typeof PREMIUM;

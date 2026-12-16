@@ -19,7 +19,11 @@ Tanpa variabel Supabase, aplikasi tetap jalan: fitur gratis aktif, fitur berlise
 2. Atur Auth → URL Configuration: Site URL = `NEXT_PUBLIC_SITE_URL`, tambahkan `/reset-sandi` ke Redirect URLs.
 3. Webhook Lynk.id → `https://<domain>/api/webhooks/lynk?token=<LYNK_WEBHOOK_SECRET>` (atau header `x-webhook-secret`).
    Pembeli yang mendaftar dengan email pembelian otomatis berlisensi setelah emailnya dikonfirmasi.
-4. Kode lisensi manual: `node --env-file=.env.local scripts/generate-licenses.mjs 50 > kode.txt`.
+4. Pengingat push (opsional, untuk pengguna berlisensi):
+   - Jalankan juga `supabase/migrations/0002_push_subscriptions.sql`.
+   - Buat kunci `npx web-push generate-vapid-keys`, isi `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, dan `CRON_SECRET`.
+   - `vercel.json` memanggil `/api/cron/push` tiap 5 menit. Periksa batas cron paket Vercel Anda (paket Hobby hanya mengizinkan cron harian); bila tidak cukup, panggil URL itu dari penjadwal lain dengan header `Authorization: Bearer <CRON_SECRET>`.
+5. Kode lisensi manual: `node --env-file=.env.local scripts/generate-licenses.mjs 50 > kode.txt`.
 
 Status bayar hanya dipercaya dari webhook terverifikasi. Tafsir dan sinkronisasi diperiksa lisensinya di server.
 
@@ -36,6 +40,7 @@ Status bayar hanya dipercaya dari webhook terverifikasi. Tafsir dan sinkronisasi
 | Jurnal pribadi | Versi awal (Phase 2) |
 | Sinkronisasi otomatis antarperangkat (saat dibuka, kembali daring, 15 detik setelah perubahan) | Selesai (Phase 2) |
 | Unduh semua surah untuk dibaca luring | Selesai (Phase 2) |
+| Notifikasi terjadwal via Web Push (saat aplikasi tertutup) | Selesai (Phase 2), belum diuji dengan server push sungguhan |
 | Belajar Islam | Placeholder, menunggu materi yang ditinjau (Phase 2) |
 
 ## Wajib sebelum rilis

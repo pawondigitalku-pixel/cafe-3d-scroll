@@ -1,5 +1,5 @@
 /* Islamic Journey service worker. Versi naik setiap rilis agar cache lama dibersihkan. */
-const VERSION = "ij-v2";
+const VERSION = "ij-v3";
 const SHELL = `${VERSION}-shell`;
 const STATIC = `${VERSION}-static`;
 const QURAN = "ij-quran"; // tidak ikut versi: isi Al-Qur'an yang sudah diunduh tetap ada setelah update
@@ -71,9 +71,30 @@ self.addEventListener("fetch", (event) => {
   if (url.hostname === "fonts.gstatic.com") return event.respondWith(cacheFirst(req, STATIC));
 });
 
+// Pengingat salat dari server (/api/cron/push) saat aplikasi tertutup.
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = {};
+  }
+  const title = typeof data.title === "string" ? data.title : "Islamic Journey";
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: typeof data.body === "string" ? data.body : "",
+      tag: typeof data.tag === "string" ? data.tag : "salat",
+      icon: "/icons/icon-192.png",
+      badge: "/icons/icon-192.png",
+      data: { url: typeof data.url === "string" && data.url.startsWith("/") ? data.url : "/jadwal" },
+    }),
+  );
+});
+
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || "/jadwal";
   event.waitUntil(
-    self.clients.matchAll({ type: "window" }).then((list) => (list[0] ? list[0].focus() : self.clients.openWindow("/jadwal"))),
+    self.clients.matchAll({ type: "window" }).then((list) => (list[0] ? list[0].focus() : self.clients.openWindow(url))),
   );
 });

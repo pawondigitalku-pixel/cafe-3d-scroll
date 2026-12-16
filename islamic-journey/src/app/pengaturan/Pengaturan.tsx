@@ -6,6 +6,7 @@ import { setData, update, useData, useHydrated } from "@/lib/store";
 import { METHODS, type MethodId } from "@/lib/prayer";
 import { QARI_NAMES } from "@/lib/quran";
 import { exportBackup, parseBackup, syncMeta, syncNow } from "@/lib/sync";
+import { VAPID_PUBLIC_KEY, disablePush, enablePush, pushFlag, pushSupported } from "@/lib/push-client";
 import { PageHeader, Section, Toggle, Arabic } from "@/components/ui";
 import { LocationPicker } from "@/components/LocationPicker";
 import { useAuth } from "@/components/AuthProvider";
@@ -221,8 +222,67 @@ function AccountCard() {
   );
 }
 
+function usePushFlag() {
+  return useSyncExternalStore(
+    (l) => {
+      window.addEventListener("ij:push", l);
+      return () => window.removeEventListener("ij:push", l);
+    },
+    pushFlag,
+    () => false,
+  );
+}
+
+function PushToggle() {
+  const { configured, user, premium, session } = useAuth();
+  const { settings } = useData();
+  const on = usePushFlag();
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+  if (!configured || !VAPID_PUBLIC_KEY) return null;
+
+  const hint = "Dikirim dari server, tetap muncul walau aplikasi ditutup.";
+  if (!user || !premium) {
+    return (
+      <Row>
+        <p className="font-medium">Pengingat saat aplikasi tertutup</p>
+        <p className="text-sm text-ink-2 mt-1">{hint} Tersedia dengan lisensi.</p>
+        <Link href={user ? "/aktivasi" : "/masuk?lanjut=/pengaturan"} className="btn-quiet mt-3">{user ? "Aktifkan lisensi" : "Masuk"}</Link>
+      </Row>
+    );
+  }
+  if (!pushSupported()) {
+    return (
+      <Row>
+        <p className="font-medium">Pengingat saat aplikasi tertutup</p>
+        <p className="text-sm text-ink-2 mt-1">Browser ini belum mendukung. Di iPhone/iPad, pasang aplikasi ke Layar Utama terlebih dahulu (iOS 16.4 ke atas), lalu buka dari ikonnya.</p>
+      </Row>
+    );
+  }
+
+  const toggle = async (v: boolean) => {
+    setMsg("");
+    setBusy(true);
+    try {
+      if (v) await enablePush(session!.access_token, settings);
+      else await disablePush(session?.access_token);
+    } catch (e) {
+      setMsg(e instanceof Error ? e.message : "Gagal mengatur pengingat.");
+    }
+    setBusy(false);
+  };
+
+  return (
+    <div className={busy ? "opacity-60 pointer-events-none" : ""}>
+      <Toggle label="Pengingat saat aplikasi tertutup" hint={hint} checked={on} onChange={toggle} />
+      {msg && <p role="alert" className="text-sm text-danger pb-3">{msg}</p>}
+    </div>
+  );
+}
+
 function NotifySettings() {
   const { settings } = useData();
+  const pushOn = usePushFlag();
   const [msg, setMsg] = useState("");
   const supported = typeof Notification !== "undefined";
 
@@ -239,7 +299,8 @@ function NotifySettings() {
   return (
     <>
       <Toggle label="Pengingat waktu salat" hint="Muncul saat aplikasi terbuka atau masih berjalan di latar belakang." checked={settings.notify} onChange={toggle} />
-      {settings.notify && (
+      <PushToggle />
+      {(settings.notify || pushOn) && (
         <Row>
           <label className="block">
             <span className="label">Ingatkan</span>

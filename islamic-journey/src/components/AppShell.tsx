@@ -7,6 +7,7 @@ import { Icon } from "./Icon";
 import { useData } from "@/lib/store";
 import { PrayerNotifier } from "./PrayerNotifier";
 import { SyncAgent } from "./SyncAgent";
+import { PushAgent } from "./PushAgent";
 import { NAV, MORE } from "@/lib/nav";
 
 function isActive(path: string, href: string) {
@@ -130,6 +131,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </nav>
       <PrayerNotifier />
       <SyncAgent />
+      <PushAgent />
     </div>
   );
 }
