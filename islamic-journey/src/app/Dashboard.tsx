@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { useData, useHydrated, emptyDay } from "@/lib/store";
-import { FARDH, PRAYER_LABEL, formatCountdown, formatTime, nextPrayer, scheduleFor, type PrayerKey } from "@/lib/prayer";
-import { dateKey, formatGregorian, formatHijri, toHijri } from "@/lib/hijri";
+import { FARDH, PRAYER_LABEL, formatCountdown, formatTime, nextPrayer, scheduleOn, type PrayerKey } from "@/lib/prayer";
+import { appTimeZone, prayerOptions } from "@/lib/location";
+import { calendarNoon, hourIn, localDate } from "@/lib/zoned";
+import { ZoneNote } from "@/components/ZoneNote";
+import { formatGregorian, formatHijri, toHijri } from "@/lib/hijri";
 import { AYAT_PILIHAN } from "@/lib/quran";
 import { useNow, Section } from "@/components/ui";
 import { SkyArc } from "@/components/SkyArc";
@@ -27,26 +30,28 @@ export function Dashboard() {
   const { settings } = data;
   const loc = settings.location;
 
-  const opts = loc ? { lat: loc.lat, lng: loc.lng, method: settings.method, madhab: settings.madhab, adjust: settings.adjust } : null;
-  const dayKey = now ? dateKey(now) : "";
+  // Tanggal dan jam mengikuti zona lokasi yang dipilih, bukan zona perangkat.
+  const opts = prayerOptions(settings);
+  const tz = appTimeZone(settings);
+  const dayKey = now ? localDate(tz, now) : "";
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const schedule = useMemo(() => (opts && now ? scheduleFor(now, opts) : null), [dayKey, loc, settings.method, settings.madhab, settings.adjust]);
+  const schedule = useMemo(() => (opts && dayKey ? scheduleOn(dayKey, opts) : null), [dayKey, loc, settings.method, settings.madhab, settings.adjust]);
   const next = opts && now ? nextPrayer(now, opts) : null;
-  const hijri = now ? toHijri(now, settings.hijriOffset) : null;
+  const hijri = dayKey ? toHijri(calendarNoon(dayKey), settings.hijriOffset) : null;
   const ramadan = hijri?.month === 9;
 
   const today = (dayKey && data.tracker[dayKey]) || emptyDay();
   const fardhDone = FARDH.filter((k) => today.fardh[k as keyof typeof today.fardh]).length;
   const tilawahToday = (dayKey && data.quran.readLog[dayKey]) || 0;
 
-  const ayat = useMemo(() => {
+  const ayat = (() => {
     if (!dayKey) return null;
     const seed = [...dayKey].reduce((a, c) => a + c.charCodeAt(0), 0);
     const [surah, ayah] = AYAT_PILIHAN[seed % AYAT_PILIHAN.length];
     return { surah, from: ayah, to: ayah };
-  }, [dayKey]);
+  })();
 
-  const dzikirNow = now && now.getHours() >= 15 ? { href: "/dzikir/petang", label: "Dzikir petang" } : { href: "/dzikir/pagi", label: "Dzikir pagi" };
+  const dzikirNow = now && hourIn(tz, now) >= 15 ? { href: "/dzikir/petang", label: "Dzikir petang" } : { href: "/dzikir/pagi", label: "Dzikir pagi" };
 
   return (
     <div>
@@ -55,7 +60,7 @@ export function Dashboard() {
         <div className="max-w-3xl mx-auto px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-6">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-on-dark-2 text-sm min-h-5">{now ? greeting(now.getHours()) : ""}</p>
+              <p className="text-on-dark-2 text-sm min-h-5">{now ? greeting(hourIn(tz, now)) : ""}</p>
               <p className="text-xl font-semibold tracking-tight">
                 Assalamu&apos;alaikum{hydrated && settings.name ? `, ${settings.name}` : ""}
               </p>
@@ -67,7 +72,7 @@ export function Dashboard() {
           <p className="mt-3 text-sm text-on-dark-2 min-h-5">
             {now && hijri ? (
               <>
-                {formatGregorian(now)}
+                {formatGregorian(calendarNoon(dayKey))}
                 <span className="mx-2 text-sage">/</span>
                 <span className="text-brass">{formatHijri(hijri)}</span>
               </>
@@ -82,7 +87,7 @@ export function Dashboard() {
           ) : schedule && next && now ? (
             <>
               <div className="mt-4 -mx-2">
-                <SkyArc s={schedule} now={now} next={next.key} />
+                <SkyArc s={schedule} now={now} next={next.key} tz={opts!.tz} />
               </div>
               <div className="mt-1 flex items-end justify-between gap-4">
                 <div>
@@ -92,11 +97,12 @@ export function Dashboard() {
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-2xl font-semibold tnum">{formatTime(next.at)}</p>
+                  <p className="text-2xl font-semibold tnum">{formatTime(next.at, opts!.tz)}</p>
                   <Link href="/jadwal" className="text-sm text-on-dark-2 inline-flex items-center gap-1 hover:text-on-dark">
                     <Icon name="pin" size={14} />
                     {loc?.label}
                   </Link>
+                  <ZoneNote tz={opts!.tz} now={now} className="block text-xs text-on-dark-2" />
                 </div>
               </div>
             </>
@@ -111,11 +117,11 @@ export function Dashboard() {
         <Section className="pt-5">
           <ol className="grid grid-cols-3 sm:grid-cols-6 gap-2" aria-label="Jadwal salat hari ini">
             {(["imsak", "fajr", "dhuhr", "asr", "maghrib", "isha"] as PrayerKey[]).map((k) => {
-              const active = k === next.key && next.at.toDateString() === now?.toDateString();
+              const active = k === next.key && next.date === dayKey;
               return (
                 <li key={k} className={`rounded-xl px-3 py-2.5 ${active ? "bg-emerald text-on-dark" : "bg-card border border-line"}`}>
                   <p className={`text-xs ${active ? "text-on-dark-2" : "text-ink-2"}`}>{PRAYER_LABEL[k]}</p>
-                  <p className="font-semibold tnum">{formatTime(schedule[k])}</p>
+                  <p className="font-semibold tnum">{formatTime(schedule[k], opts!.tz)}</p>
                 </li>
               );
             })}
@@ -131,8 +137,8 @@ export function Dashboard() {
               <p className="font-semibold">Ramadan hari ke-{hijri?.day}</p>
               <p className="text-sm text-ink-2">
                 {now < schedule.maghrib
-                  ? `Berbuka pukul ${formatTime(schedule.maghrib)}, ${formatCountdown(schedule.maghrib.getTime() - now.getTime())} lagi`
-                  : `Imsak besok sekitar pukul ${formatTime(schedule.imsak)}`}
+                  ? `Berbuka pukul ${formatTime(schedule.maghrib, opts!.tz)}, ${formatCountdown(schedule.maghrib.getTime() - now.getTime())} lagi`
+                  : `Imsak besok sekitar pukul ${formatTime(schedule.imsak, opts!.tz)}`}
               </p>
             </div>
             <Icon name="chevron" size={18} />

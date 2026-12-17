@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { update, useData, useHydrated, type JournalEntry } from "@/lib/store";
-import { keyOf } from "@/lib/stats";
+import { appToday } from "@/lib/location";
 import { PageHeader, Section, Empty } from "@/components/ui";
 import { Premium } from "@/components/Premium";
 import { Icon } from "@/components/Icon";
@@ -15,8 +15,8 @@ const KINDS: { id: JournalEntry["kind"]; label: string; hint: string }[] = [
 
 const DATE_FMT = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric" });
 
-function newEntry(kind: JournalEntry["kind"]): JournalEntry {
-  return { id: crypto.randomUUID(), date: keyOf(new Date()), kind, title: "", body: "", at: Date.now() };
+function newEntry(kind: JournalEntry["kind"], date: string): JournalEntry {
+  return { id: crypto.randomUUID(), date, kind, title: "", body: "", at: Date.now() };
 }
 
 export function Jurnal() {
@@ -32,7 +32,7 @@ export function Jurnal() {
 
 function JurnalBody() {
   const hydrated = useHydrated();
-  const { journal } = useData();
+  const { journal, settings } = useData();
   const [filter, setFilter] = useState<JournalEntry["kind"] | "semua">("semua");
   const [editing, setEditing] = useState<JournalEntry | null>(null);
 
@@ -42,7 +42,7 @@ function JurnalBody() {
   const targets = journal.filter((e) => e.kind === "target");
   const done = targets.filter((e) => e.done).length;
 
-  const startNew = (kind: JournalEntry["kind"]) => setEditing(newEntry(kind));
+  const startNew = (kind: JournalEntry["kind"]) => setEditing(newEntry(kind, appToday(settings, new Date())));
 
   return (
     <div className="space-y-6">

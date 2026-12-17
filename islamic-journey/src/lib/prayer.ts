@@ -1,4 +1,5 @@
 import { CalculationMethod, CalculationParameters, Coordinates, Madhab, PrayerTimes, Qibla } from "adhan";
+import { addDays, calendarNoon, clockTime, localDate, type LocalDate } from "./zoned.ts";
 
 export type MethodId = "kemenag" | "mwl" | "ummalqura" | "egyptian" | "singapore" | "karachi";
 export type PrayerKey = "imsak" | "fajr" | "sunrise" | "dhuhr" | "asr" | "maghrib" | "isha";
@@ -52,6 +53,8 @@ function params(method: MethodId): CalculationParameters {
 export interface PrayerOptions {
   lat: number;
   lng: number;
+  /** Zona IANA lokasi. Menentukan tanggal jadwal dan jam yang ditampilkan. */
+  tz: string;
   method: MethodId;
   madhab: "shafi" | "hanafi";
   adjust?: Partial<Adjustments>;
@@ -59,11 +62,16 @@ export interface PrayerOptions {
 
 export type DaySchedule = Record<PrayerKey, Date>;
 
-export function scheduleFor(date: Date, o: PrayerOptions): DaySchedule {
+/**
+ * Jadwal untuk tanggal kalender `date` di lokasi. Hasilnya instan UTC.
+ * adhan membaca komponen tanggal lokal dari Date, maka tanggal diberikan sebagai siang hari
+ * tanggal itu agar terbaca sama di zona perangkat mana pun.
+ */
+export function scheduleOn(date: LocalDate, o: PrayerOptions): DaySchedule {
   const p = params(o.method);
   p.madhab = o.madhab === "hanafi" ? Madhab.Hanafi : Madhab.Shafi;
   p.adjustments = { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, ...(o.adjust ?? {}) };
-  const t = new PrayerTimes(new Coordinates(o.lat, o.lng), date, p);
+  const t = new PrayerTimes(new Coordinates(o.lat, o.lng), calendarNoon(date), p);
   return {
     imsak: new Date(t.fajr.getTime() - 10 * 60_000),
     fajr: t.fajr,
@@ -75,25 +83,48 @@ export function scheduleFor(date: Date, o: PrayerOptions): DaySchedule {
   };
 }
 
-/** Salat wajib berikutnya setelah `now` (bisa Subuh esok hari). */
-export function nextPrayer(now: Date, o: PrayerOptions): { key: PrayerKey; at: Date } {
-  const today = scheduleFor(now, o);
-  for (const k of FARDH) if (today[k] > now) return { key: k, at: today[k] };
-  const tomorrow = new Date(now);
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  return { key: "fajr", at: scheduleFor(tomorrow, o).fajr };
+/** Tanggal kalender lokasi pada instan `now`. */
+export const locationDate = (now: Date, o: Pick<PrayerOptions, "tz">): LocalDate => localDate(o.tz, now);
+
+/** Jadwal hari ini menurut tanggal di lokasi (bukan tanggal perangkat). */
+export function scheduleFor(now: Date, o: PrayerOptions): DaySchedule {
+  return scheduleOn(locationDate(now, o), o);
 }
 
-/** Salat wajib yang waktunya sedang berjalan, atau null (mis. antara terbit dan Zuhur). */
-export function currentPrayer(now: Date, o: PrayerOptions): PrayerKey | null {
-  const s = scheduleFor(now, o);
-  if (now < s.fajr) return "isha";
-  if (now < s.sunrise) return "fajr";
+/** Salat wajib berikutnya setelah `now` (bisa Subuh esok hari), beserta tanggal jadwalnya. */
+export function nextPrayer(now: Date, o: PrayerOptions): { key: PrayerKey; at: Date; date: LocalDate } {
+  const date = locationDate(now, o);
+  const today = scheduleOn(date, o);
+  for (const k of FARDH) if (today[k] > now) return { key: k, at: today[k], date };
+  const tomorrow = addDays(date, 1);
+  return { key: "fajr", at: scheduleOn(tomorrow, o).fajr, date: tomorrow };
+}
+
+/**
+ * Salat wajib yang waktunya sedang berjalan beserta tanggal jadwalnya, atau null
+ * (antara terbit dan Zuhur). Antara tengah malam dan Subuh, yang berjalan adalah
+ * Isya milik jadwal tanggal sebelumnya.
+ */
+export function currentPrayer(now: Date, o: PrayerOptions): { key: PrayerKey; date: LocalDate } | null {
+  const date = locationDate(now, o);
+  const s = scheduleOn(date, o);
+  if (now < s.fajr) return { key: "isha", date: addDays(date, -1) };
+  if (now < s.sunrise) return { key: "fajr", date };
   if (now < s.dhuhr) return null;
-  if (now < s.asr) return "dhuhr";
-  if (now < s.maghrib) return "asr";
-  if (now < s.isha) return "maghrib";
-  return "isha";
+  if (now < s.asr) return { key: "dhuhr", date };
+  if (now < s.maghrib) return { key: "asr", date };
+  if (now < s.isha) return { key: "maghrib", date };
+  return { key: "isha", date };
+}
+
+/**
+ * Tanggal jadwal yang dicatat saat pengguna menandai salat `key` pada tampilan tanggal `viewDate`.
+ * Pengecualian satu-satunya: pada tampilan "hari ini" sebelum Subuh, Isya yang ditandai
+ * adalah Isya jadwal kemarin yang masih berlangsung, bukan Isya hari ini yang belum masuk.
+ */
+export function prayerDateForMark(key: PrayerKey, viewDate: LocalDate, now: Date, o: PrayerOptions | null): LocalDate {
+  if (!o || key !== "isha" || viewDate !== locationDate(now, o)) return viewDate;
+  return now < scheduleOn(viewDate, o).fajr ? addDays(viewDate, -1) : viewDate;
 }
 
 export function qiblaBearing(lat: number, lng: number): number {
@@ -110,8 +141,9 @@ export function distanceToKaaba(lat: number, lng: number): number {
   return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-export function formatTime(d: Date): string {
-  return d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false }).replace(".", ":");
+/** Jam salat di zona lokasi, bukan zona perangkat. */
+export function formatTime(d: Date, tz: string): string {
+  return clockTime(tz, d);
 }
 
 export function formatCountdown(ms: number): string {

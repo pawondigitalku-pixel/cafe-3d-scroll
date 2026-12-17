@@ -8,7 +8,7 @@ import { update, useData, useHydrated } from "@/lib/store";
 import { TOTAL_AYAH } from "@/lib/quran";
 import { usePremium } from "@/components/Premium";
 import { Icon } from "@/components/Icon";
-import { dateKey } from "@/lib/hijri";
+import { appToday } from "@/lib/location";
 import { OfflineQuran } from "@/components/OfflineQuran";
 
 function fold(s: string) {
@@ -42,7 +42,7 @@ export function QuranIndex() {
   }, [list, q]);
 
   const khatamRead = Object.keys(data.quran.khatam.read).length;
-  const todayRead = data.quran.readLog[dateKey(new Date())] ?? 0;
+  const todayRead = data.quran.readLog[appToday(data.settings, new Date())] ?? 0;
 
   return (
     <div>

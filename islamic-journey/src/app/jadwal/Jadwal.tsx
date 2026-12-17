@@ -4,7 +4,10 @@ import { useMemo, useState } from "react";
 import { PageHeader, Section, useNow, Toggle } from "@/components/ui";
 import { LocationPicker } from "@/components/LocationPicker";
 import { update, useData, useHydrated } from "@/lib/store";
-import { METHODS, PRAYER_LABEL, formatCountdown, formatTime, nextPrayer, scheduleFor, type MethodId, type PrayerKey } from "@/lib/prayer";
+import { METHODS, PRAYER_LABEL, formatCountdown, formatTime, nextPrayer, scheduleOn, type MethodId, type PrayerKey } from "@/lib/prayer";
+import { prayerOptions } from "@/lib/location";
+import { addDays, calendarNoon, localDate, parseLocalDate, type LocalDate } from "@/lib/zoned";
+import { ZoneNote } from "@/components/ZoneNote";
 import { HIJRI_MONTHS, dateKey, formatHijri, toHijri } from "@/lib/hijri";
 import { Icon } from "@/components/Icon";
 
@@ -19,22 +22,23 @@ export function Jadwal() {
   const [editLoc, setEditLoc] = useState(false);
   const [notifMsg, setNotifMsg] = useState("");
 
-  const opts = s.location ? { lat: s.location.lat, lng: s.location.lng, method: s.method, madhab: s.madhab, adjust: s.adjust } : null;
-  const today = now && opts ? scheduleFor(now, opts) : null;
+  // Tanggal "hari ini" dan semua jam mengikuti zona lokasi, bukan zona perangkat.
+  const opts = prayerOptions(s);
+  const todayDate = now && opts ? localDate(opts.tz, now) : null;
+  const today = todayDate && opts ? scheduleOn(todayDate, opts) : null;
   const next = now && opts ? nextPrayer(now, opts) : null;
 
-  const monthIndex = now ? now.getMonth() : -1;
+  const monthKey = todayDate ? todayDate.slice(0, 7) : "";
   const month = useMemo(() => {
-    if (!opts || !now) return [];
-    const y = now.getFullYear();
-    const m = now.getMonth();
-    const days = new Date(y, m + 1, 0).getDate();
+    if (!opts || !monthKey) return [];
+    const [y, m] = parseLocalDate(`${monthKey}-01`);
+    const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
     return Array.from({ length: days }, (_, i) => {
-      const d = new Date(y, m, i + 1);
-      return { d, s: scheduleFor(d, opts) };
+      const date = addDays(`${monthKey}-01`, i);
+      return { date, day: i + 1, s: scheduleOn(date, opts) };
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [monthIndex, s.location, s.method, s.madhab, s.adjust]);
+  }, [monthKey, s.location, s.method, s.madhab, s.adjust]);
 
   const enableNotif = async (on: boolean) => {
     setNotifMsg("");
@@ -75,7 +79,7 @@ export function Jadwal() {
               <Icon name="pin" size={16} />
               {s.location?.label} <span className="underline underline-offset-4">ubah</span>
             </button>
-            <p className="text-sm text-brass">{now ? formatHijri(toHijri(now, s.hijriOffset)) : ""}</p>
+            <p className="text-sm text-brass">{todayDate ? formatHijri(toHijri(calendarNoon(todayDate), s.hijriOffset)) : ""}</p>
           </div>
           {editLoc && (
             <div className="mt-4">
@@ -85,7 +89,8 @@ export function Jadwal() {
           {next && now && (
             <div className="mt-4">
               <p className="text-on-dark-2 text-sm">
-                {PRAYER_LABEL[next.key]} pukul {formatTime(next.at)}
+                {PRAYER_LABEL[next.key]} pukul {formatTime(next.at, opts!.tz)}
+                <ZoneNote tz={opts!.tz} now={now} className="ml-2 text-brass" />
               </p>
               <p className="text-4xl font-semibold tnum mt-1">{formatCountdown(next.at.getTime() - now.getTime())}</p>
             </div>
@@ -103,7 +108,7 @@ export function Jadwal() {
         {view === "hari" && today && (
           <ul className="panel divide-y divide-line">
             {ROWS.map((k) => {
-              const active = next?.key === k && next.at.toDateString() === now?.toDateString();
+              const active = next?.key === k && next.date === todayDate;
               const muted = k === "imsak" || k === "sunrise";
               return (
                 <li key={k} className={`flex items-center justify-between px-5 min-h-14 ${active ? "bg-emerald/10" : ""}`}>
@@ -112,7 +117,7 @@ export function Jadwal() {
                     {active && <span className="ml-2 text-sm text-brass-ink font-semibold">berikutnya</span>}
                     {k === "maghrib" && <span className="ml-2 text-sm text-ink-2">waktu berbuka</span>}
                   </span>
-                  <span className={`tnum text-lg ${muted ? "text-ink-2" : "font-semibold"}`}>{formatTime(today[k])}</span>
+                  <span className={`tnum text-lg ${muted ? "text-ink-2" : "font-semibold"}`}>{formatTime(today[k], opts!.tz)}</span>
                 </li>
               );
             })}
@@ -134,16 +139,16 @@ export function Jadwal() {
                 </tr>
               </thead>
               <tbody>
-                {month.map(({ d, s: row }) => {
-                  const isToday = now && dateKey(d) === dateKey(now);
+                {month.map(({ date, day, s: row }) => {
+                  const isToday = date === todayDate;
                   return (
-                    <tr key={d.getDate()} className={`border-t border-line ${isToday ? "bg-emerald/10 font-semibold" : ""}`}>
+                    <tr key={date} className={`border-t border-line ${isToday ? "bg-emerald/10 font-semibold" : ""}`}>
                       <th scope="row" className="px-3 py-2 text-left font-medium">
-                        {d.getDate()}
+                        {day}
                       </th>
                       {ROWS.map((k) => (
                         <td key={k} className="px-2 py-2">
-                          {formatTime(row[k])}
+                          {formatTime(row[k], opts!.tz)}
                         </td>
                       ))}
                     </tr>
@@ -154,7 +159,7 @@ export function Jadwal() {
           </div>
         )}
 
-        {view === "hijriah" && now && <HijriCalendar now={now} offset={s.hijriOffset} />}
+        {view === "hijriah" && todayDate && <HijriCalendar today={todayDate} offset={s.hijriOffset} />}
       </Section>
 
       <Section className="pt-8 space-y-4">
@@ -234,9 +239,9 @@ export function Jadwal() {
   );
 }
 
-function HijriCalendar({ now, offset }: { now: Date; offset: number }) {
+function HijriCalendar({ today, offset }: { today: LocalDate; offset: number }) {
   const [shift, setShift] = useState(0);
-  const base = new Date(now);
+  const base = calendarNoon(today);
   base.setDate(base.getDate() + shift * 29.5);
   const h = toHijri(base, offset);
 
@@ -251,7 +256,7 @@ function HijriCalendar({ now, offset }: { now: Date; offset: number }) {
     if (x.month === h.month && x.year === h.year) days.push({ d, day: x.day });
   }
   const lead = days.length ? days[0].d.getDay() : 0;
-  const todayKey = dateKey(now);
+  const todayKey = today;
 
   return (
     <div className="panel p-4">

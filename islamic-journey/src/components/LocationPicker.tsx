@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CITIES } from "@/lib/cities";
+import { cityLocation, gpsLocation } from "@/lib/location";
 import { update, useData } from "@/lib/store";
 import { Icon } from "./Icon";
 
@@ -21,11 +22,7 @@ export function LocationPicker({ onDone, tone = "light" }: { onDone?: () => void
       (pos) => {
         const { latitude, longitude } = pos.coords;
         update((d) => {
-          d.settings.location = {
-            lat: Math.round(latitude * 1e4) / 1e4,
-            lng: Math.round(longitude * 1e4) / 1e4,
-            label: "Lokasi saya",
-          };
+          d.settings.location = gpsLocation(latitude, longitude);
         });
         setBusy(false);
         onDone?.();
@@ -58,10 +55,10 @@ export function LocationPicker({ onDone, tone = "light" }: { onDone?: () => void
           className="field"
           value={CITIES.find((c) => c.label === settings.location?.label)?.label ?? ""}
           onChange={(e) => {
-            const c = CITIES.find((x) => x.label === e.target.value);
-            if (!c) return;
+            const loc = cityLocation(e.target.value);
+            if (!loc) return;
             update((d) => {
-              d.settings.location = { ...c };
+              d.settings.location = loc;
             });
             onDone?.();
           }}

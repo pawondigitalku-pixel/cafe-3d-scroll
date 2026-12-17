@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSurah } from "@/lib/use-surah";
 import { update, useData, useHydrated } from "@/lib/store";
 import { fetchTafsir, QARI_NAMES, type TafsirDetail } from "@/lib/quran";
-import { dateKey } from "@/lib/hijri";
+import { appToday } from "@/lib/location";
 import { useAuth } from "@/components/AuthProvider";
 import { Locked } from "@/components/Premium";
 import { Icon } from "@/components/Icon";
@@ -150,7 +150,7 @@ export function SurahReader({ n }: { n: number }) {
           added++;
         }
       }
-      const key = dateKey(new Date());
+      const key = appToday(d.settings, new Date());
       d.quran.readLog[key] = (d.quran.readLog[key] ?? 0) + added;
       const day = (d.tracker[key] ??= { fardh: {}, sunnah: {}, tilawah: 0, dzikir: false, sedekah: false, puasa: false });
       day.tilawah += added;

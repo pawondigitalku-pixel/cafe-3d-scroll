@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { update, useData, useHydrated, type RamadanDay } from "@/lib/store";
-import { formatCountdown, formatTime, scheduleFor } from "@/lib/prayer";
+import { formatCountdown, formatTime, scheduleOn } from "@/lib/prayer";
+import { appToday, prayerOptions } from "@/lib/location";
+import { calendarNoon } from "@/lib/zoned";
 import { gregorianDaysOfHijriMonth, toHijri } from "@/lib/hijri";
 import { keyOf } from "@/lib/stats";
 import { TOTAL_AYAH } from "@/lib/quran";
@@ -22,16 +24,17 @@ export function Ramadan() {
   const { settings } = data;
   const loc = settings.location;
 
-  const hijriToday = now ? toHijri(now, settings.hijriOffset) : null;
+  // "Hari ini" menurut tanggal di lokasi; tanggal Masehi diwakili siang hari tanggal itu.
+  const todayKey = now ? appToday(settings, now) : "";
+  const hijriToday = todayKey ? toHijri(calendarNoon(todayKey), settings.hijriOffset) : null;
   const year = hijriToday ? (hijriToday.month <= 9 ? hijriToday.year : hijriToday.year + 1) : 0;
-  const todayKey = now ? keyOf(now) : "";
 
   const days = useMemo(
-    () => (year ? gregorianDaysOfHijriMonth(year, 9, settings.hijriOffset, new Date(`${todayKey}T12:00:00`)) : []),
+    () => (year ? gregorianDaysOfHijriMonth(year, 9, settings.hijriOffset, calendarNoon(todayKey)) : []),
     [year, settings.hijriOffset, todayKey],
   );
-  const opts = loc ? { lat: loc.lat, lng: loc.lng, method: settings.method, madhab: settings.madhab, adjust: settings.adjust } : null;
-  const schedules = useMemo(() => (opts ? days.map((d) => scheduleFor(d, opts)) : []), [days, opts?.lat, opts?.lng, opts?.method, opts?.madhab, opts?.adjust]); // eslint-disable-line react-hooks/exhaustive-deps
+  const opts = prayerOptions(settings);
+  const schedules = useMemo(() => (opts ? days.map((d) => scheduleOn(keyOf(d), opts)) : []), [days, opts?.lat, opts?.lng, opts?.tz, opts?.method, opts?.madhab, opts?.adjust]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const todayIndex = days.findIndex((d) => keyOf(d) === todayKey);
   const inRamadan = todayIndex >= 0;
@@ -61,9 +64,9 @@ export function Ramadan() {
           <div className="mt-6">
             {inRamadan && todaySchedule ? (
               now < todaySchedule.maghrib ? (
-                <Countdown label={`Hari ke-${todayIndex + 1} · menuju berbuka`} ms={todaySchedule.maghrib.getTime() - now.getTime()} at={formatTime(todaySchedule.maghrib)} />
+                <Countdown label={`Hari ke-${todayIndex + 1} · menuju berbuka`} ms={todaySchedule.maghrib.getTime() - now.getTime()} at={formatTime(todaySchedule.maghrib, opts!.tz)} />
               ) : schedules[todayIndex + 1] ? (
-                <Countdown label="Menuju imsak besok" ms={schedules[todayIndex + 1].imsak.getTime() - now.getTime()} at={formatTime(schedules[todayIndex + 1].imsak)} />
+                <Countdown label="Menuju imsak besok" ms={schedules[todayIndex + 1].imsak.getTime() - now.getTime()} at={formatTime(schedules[todayIndex + 1].imsak, opts!.tz)} />
               ) : (
                 <p className="text-lg">Hari terakhir Ramadan. Semoga Allah menerima amal kita.</p>
               )
@@ -137,9 +140,9 @@ export function Ramadan() {
                       </td>
                       {s && (
                         <>
-                          <td className="px-2 py-2 text-right tnum">{formatTime(s.imsak)}</td>
-                          <td className="px-2 py-2 text-right tnum">{formatTime(s.fajr)}</td>
-                          <td className="px-4 py-2 text-right tnum font-semibold">{formatTime(s.maghrib)}</td>
+                          <td className="px-2 py-2 text-right tnum">{formatTime(s.imsak, opts!.tz)}</td>
+                          <td className="px-2 py-2 text-right tnum">{formatTime(s.fajr, opts!.tz)}</td>
+                          <td className="px-4 py-2 text-right tnum font-semibold">{formatTime(s.maghrib, opts!.tz)}</td>
                         </>
                       )}
                     </tr>

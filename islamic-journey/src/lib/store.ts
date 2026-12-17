@@ -3,13 +3,26 @@
 import { useSyncExternalStore } from "react";
 import type { Adjustments, MethodId } from "./prayer";
 
+/**
+ * Lokasi tersimpan. `tz` (zona IANA) menentukan tanggal dan jam jadwal salat.
+ * Data lama tanpa `tz` diselesaikan oleh `locationTimeZone()` tanpa mengubah data tersimpan.
+ */
+export interface SavedLocation {
+  lat: number;
+  lng: number;
+  label: string;
+  tz?: string;
+  /** "city": dari daftar kota; "device": zona perangkat saat lokasi GPS direkam di tempat. */
+  tzSource?: "city" | "device";
+}
+
 /** Semua data pribadi pengguna. Disimpan di perangkat; disinkronkan ke cloud bila berlisensi. */
 export interface AppData {
   version: 1;
   updatedAt: number;
   settings: {
     name: string;
-    location: { lat: number; lng: number; label: string } | null;
+    location: SavedLocation | null;
     method: MethodId;
     madhab: "shafi" | "hanafi";
     adjust: Adjustments;
@@ -45,8 +58,25 @@ export interface AppData {
   journal: JournalEntry[];
 }
 
+export type FardhKey = "fajr" | "dhuhr" | "asr" | "maghrib" | "isha";
+
+/**
+ * Rincian satu salat wajib yang ditandai. Kunci tracker (`tracker[tanggal]`) adalah
+ * `prayer_date`: tanggal jadwal salat di lokasi, bukan tanggal saat tombol ditekan.
+ */
+export interface FardhMark {
+  /** waktu masuk salat menurut jadwal (ISO, UTC), bila lokasi diketahui */
+  prayerTime?: string;
+  /** saat pengguna menandai (ISO, UTC) */
+  completedAt: string;
+  /** zona IANA lokasi saat ditandai */
+  tz: string;
+}
+
 export interface DayRecord {
-  fardh: Partial<Record<"fajr" | "dhuhr" | "asr" | "maghrib" | "isha", boolean>>;
+  fardh: Partial<Record<FardhKey, boolean>>;
+  /** Opsional; catatan lama tidak memilikinya dan tidak diubah. */
+  fardhLog?: Partial<Record<FardhKey, FardhMark>>;
   sunnah: Record<string, boolean>;
   tilawah: number;
   dzikir: boolean;

@@ -3,7 +3,10 @@
 import { useState } from "react";
 import { emptyDay, update, useData, useHydrated, type DayRecord } from "@/lib/store";
 import { PRAYER_LABEL } from "@/lib/prayer";
-import { FARDH_KEYS, SUNNAH, dayScore, keyOf, lastDays, summarize, type DayScore } from "@/lib/stats";
+import { appTimeZone, prayerOptions } from "@/lib/location";
+import { fardhState, setFardh } from "@/lib/tracker";
+import { addDays, calendarNoon, lastLocalDates, localDate } from "@/lib/zoned";
+import { FARDH_KEYS, SUNNAH, dayScore, summarize, type DayScore } from "@/lib/stats";
 import { PageHeader, ProgressBar, Section, useNow } from "@/components/ui";
 import { Premium } from "@/components/Premium";
 import { Icon } from "@/components/Icon";
@@ -33,8 +36,12 @@ function TrackerBody() {
 
   if (!now || !hydrated) return <Section><div className="h-96 rounded-2xl bg-paper-2 animate-pulse" /></Section>;
 
-  const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset);
-  const key = keyOf(day);
+  // Tanggal mengikuti zona lokasi. Kunci tracker = tanggal jadwal salat (prayer_date).
+  const opts = prayerOptions(data.settings);
+  const tz = appTimeZone(data.settings);
+  const today = localDate(tz, now);
+  const key = addDays(today, -offset);
+  const day = calendarNoon(key);
   const rec: DayRecord = { ...emptyDay(), ...data.tracker[key] };
   const fromQuran = data.quran.readLog[key] ?? 0;
 
@@ -47,8 +54,10 @@ function TrackerBody() {
       d.tracker[key] = r;
     });
 
-  const week = lastDays(now, 7).map((d) => dayScore(data, keyOf(d)));
-  const month = lastDays(now, 30).map((d) => dayScore(data, keyOf(d)));
+  const week = lastLocalDates(today, 7).map((k) => dayScore(data, k));
+  const month = lastLocalDates(today, 30).map((k) => dayScore(data, k));
+  const fardh = FARDH_KEYS.map((k) => ({ k, ...fardhState(data.tracker, k, key, now, opts) }));
+  const carriedIsha = fardh.find((f) => f.k === "isha" && f.date !== key);
   const w = summarize(week);
   const m = summarize(month);
 
@@ -77,10 +86,20 @@ function TrackerBody() {
             <span className="text-sm text-ink-2 tnum">{FARDH_KEYS.filter((k) => rec.fardh[k]).length}/5</span>
           </div>
           <div className="mt-3 grid grid-cols-5 gap-2">
-            {FARDH_KEYS.map((k) => (
-              <CheckTile key={k} label={PRAYER_LABEL[k]} checked={Boolean(rec.fardh[k])} onChange={(v) => edit((r) => void (r.fardh[k] = v))} />
+            {fardh.map(({ k, done }) => (
+              <CheckTile
+                key={k}
+                label={PRAYER_LABEL[k]}
+                checked={done}
+                onChange={(v) => update((d) => void setFardh(d.tracker, k, key, new Date(), opts, v, tz))}
+              />
             ))}
           </div>
+          {carriedIsha && (
+            <p className="mt-3 text-sm text-ink-2">
+              Sebelum Subuh, petak Isya mencatat Isya {DAY_FMT.format(calendarNoon(carriedIsha.date))} yang waktunya masih berlangsung.
+            </p>
+          )}
         </fieldset>
       </Section>
 
@@ -212,7 +231,7 @@ function WeekBars({ scores }: { scores: DayScore[] }) {
       <figcaption className="text-sm text-ink-2 mb-3">Salat wajib per hari</figcaption>
       <div className="flex items-end gap-2 h-28" role="img" aria-label={`Salat wajib 7 hari: ${scores.map((s) => s.fardh).join(", ")}`}>
         {scores.map((s) => {
-          const d = new Date(`${s.key}T12:00:00`);
+          const d = calendarNoon(s.key);
           return (
             <div key={s.key} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
               <span className="text-xs tnum text-ink-2">{s.fardh}</span>

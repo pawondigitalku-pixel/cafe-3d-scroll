@@ -5,7 +5,8 @@ import { BacaanCard } from "@/components/Bacaan";
 import { PendingContent } from "@/components/ReviewNotice";
 import type { PublicKategori } from "@/content/policy";
 import { update, useData, useHydrated } from "@/lib/store";
-import { dateKey } from "@/lib/hijri";
+import { appToday } from "@/lib/location";
+import { addDays } from "@/lib/zoned";
 import { Icon } from "@/components/Icon";
 
 export function DzikirSession({ kat }: { kat: PublicKategori }) {
@@ -15,7 +16,7 @@ export function DzikirSession({ kat }: { kat: PublicKategori }) {
   const countable = kat.hidden === 0;
   const data = useData();
   const hydrated = useHydrated();
-  const today = dateKey(new Date());
+  const today = appToday(data.settings, new Date());
   const sessKey = `${today}:${id}`;
   const counts = (hydrated && data.dzikir.session[sessKey]) || {};
   const done = kat.items.filter((b) => (counts[b.id] ?? 0) >= (b.repetitionCount ?? 1)).length;
@@ -25,7 +26,7 @@ export function DzikirSession({ kat }: { kat: PublicKategori }) {
       const s = (d.dzikir.session[sessKey] ??= {});
       s[itemId] = Math.min(target, (s[itemId] ?? 0) + 1);
       // Simpan hanya 14 hari terakhir.
-      for (const k of Object.keys(d.dzikir.session)) if (k.slice(0, 10) < dateKey(new Date(Date.now() - 14 * 86400_000))) delete d.dzikir.session[k];
+      for (const k of Object.keys(d.dzikir.session)) if (k.slice(0, 10) < addDays(today, -14)) delete d.dzikir.session[k];
       const allDone = kat.items.every((b) => (s[b.id] ?? 0) >= (b.repetitionCount ?? 1));
       if (allDone) {
         const day = (d.tracker[today] ??= { fardh: {}, sunnah: {}, tilawah: 0, dzikir: false, sedekah: false, puasa: false });

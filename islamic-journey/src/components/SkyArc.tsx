@@ -18,7 +18,7 @@ function onArc(t: number) {
   return { x: CX + R * Math.cos(a), y: BASE - RY * Math.sin(a) };
 }
 
-export function SkyArc({ s, now, next }: { s: DaySchedule; now: Date; next: PrayerKey }) {
+export function SkyArc({ s, now, next, tz }: { s: DaySchedule; now: Date; next: PrayerKey; tz: string }) {
   const day = s.maghrib.getTime() - s.sunrise.getTime();
   const frac = (d: Date) => (d.getTime() - s.sunrise.getTime()) / day;
   const t = frac(now);
@@ -37,7 +37,7 @@ export function SkyArc({ s, now, next }: { s: DaySchedule; now: Date; next: Pray
   const elapsed = isDay ? `M ${CX - R} ${BASE} A ${R} ${RY} 0 0 1 ${sun.x} ${sun.y}` : "";
 
   return (
-    <svg viewBox={`0 -6 ${W} ${H + 22}`} className="w-full h-auto" role="img" aria-label={`Lintasan matahari hari ini. Berikutnya ${PRAYER_LABEL[next]} pukul ${formatTime(s[next])}.`}>
+    <svg viewBox={`0 -6 ${W} ${H + 22}`} className="w-full h-auto" role="img" aria-label={`Lintasan matahari hari ini. Berikutnya ${PRAYER_LABEL[next]} pukul ${formatTime(s[next], tz)}.`}>
       <defs>
         <radialGradient id="sunGlow">
           <stop offset="0" stopColor="#E8CD8A" stopOpacity="0.9" />

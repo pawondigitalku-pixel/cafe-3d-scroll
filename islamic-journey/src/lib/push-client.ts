@@ -1,6 +1,7 @@
 "use client";
 
 import type { AppData } from "./store";
+import { locationTimeZone } from "./location";
 
 const FLAG = "ij:push"; // per perangkat, tidak ikut sinkronisasi
 export const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "";
@@ -41,7 +42,8 @@ export function prefsFrom(s: AppData["settings"]) {
     madhab: s.madhab,
     adjust: s.adjust,
     beforeMin: s.notifyBeforeMin,
-    tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    // Zona lokasi, bukan zona perangkat: pengingat mengikuti jadwal di lokasi yang dipilih.
+    tz: locationTimeZone(s.location),
   };
 }
 

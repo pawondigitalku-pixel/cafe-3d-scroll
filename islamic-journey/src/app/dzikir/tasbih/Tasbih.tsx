@@ -4,7 +4,7 @@ import { useState } from "react";
 import { PageHeader, Section } from "@/components/ui";
 import { TASBIH_PRESETS } from "@/content/tasbih";
 import { update, useData, useHydrated } from "@/lib/store";
-import { dateKey } from "@/lib/hijri";
+import { appToday } from "@/lib/location";
 import { Icon } from "@/components/Icon";
 
 export function Tasbih() {
@@ -29,7 +29,7 @@ export function Tasbih() {
   const save = () =>
     update((d) => {
       if (d.dzikir.tasbih.count > 0) {
-        d.dzikir.history.unshift({ date: dateKey(new Date()), label: d.dzikir.tasbih.label, count: d.dzikir.tasbih.count, at: Date.now() });
+        d.dzikir.history.unshift({ date: appToday(d.settings, new Date()), label: d.dzikir.tasbih.label, count: d.dzikir.tasbih.count, at: Date.now() });
         d.dzikir.history = d.dzikir.history.slice(0, 200);
       }
       d.dzikir.tasbih.count = 0;
@@ -51,7 +51,7 @@ export function Tasbih() {
               onClick={() =>
                 update((d) => {
                   if (d.dzikir.tasbih.label !== p.label && d.dzikir.tasbih.count > 0) {
-                    d.dzikir.history.unshift({ date: dateKey(new Date()), label: d.dzikir.tasbih.label, count: d.dzikir.tasbih.count, at: Date.now() });
+                    d.dzikir.history.unshift({ date: appToday(d.settings, new Date()), label: d.dzikir.tasbih.label, count: d.dzikir.tasbih.count, at: Date.now() });
                     d.dzikir.tasbih.count = 0;
                   }
                   d.dzikir.tasbih.label = p.label;

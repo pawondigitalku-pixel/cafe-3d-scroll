@@ -1,4 +1,5 @@
-import { FARDH, PRAYER_LABEL, scheduleFor, type Adjustments, type MethodId, type PrayerKey } from "./prayer.ts";
+import { FARDH, PRAYER_LABEL, nextPrayer, scheduleOn, type Adjustments, type MethodId, type PrayerKey, type PrayerOptions } from "./prayer.ts";
+import { addDays, clockTime, isValidTimeZone as validTz, localDate } from "./zoned.ts";
 
 /** Preferensi pengingat yang disimpan server untuk satu langganan push. */
 export interface ReminderPrefs {
@@ -7,7 +8,7 @@ export interface ReminderPrefs {
   method: MethodId;
   madhab: "shafi" | "hanafi";
   adjust: Partial<Adjustments>;
-  /** zona waktu IANA perangkat, mis. "Asia/Jakarta" */
+  /** zona IANA lokasi, mis. "Asia/Jakarta" (bukan zona perangkat) */
   tz: string;
   beforeMin: number;
   label: string;
@@ -22,23 +23,7 @@ export interface DueReminder {
 }
 
 export function isValidTimeZone(tz: string): boolean {
-  try {
-    new Intl.DateTimeFormat("en-US", { timeZone: tz });
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/** Tanggal kalender (y, m, d) di zona waktu `tz` untuk instan `at`. */
-function ymdIn(tz: string, at: Date): [number, number, number] {
-  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(at);
-  const n = (t: string) => Number(parts.find((p) => p.type === t)?.value);
-  return [n("year"), n("month"), n("day")];
-}
-
-function timeIn(tz: string, d: Date): string {
-  return new Intl.DateTimeFormat("id-ID", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: false }).format(d).replace(".", ":");
+  return validTz(tz);
 }
 
 /**
@@ -46,11 +31,10 @@ function timeIn(tz: string, d: Date): string {
  * dan lebih baru dari pengiriman terakhir. Dipanggil berkala oleh cron (mis. tiap 5 menit).
  */
 export function dueReminder(p: ReminderPrefs, now: Date, lastSentAt: Date | null, graceMs = 10 * 60_000): DueReminder | null {
-  const [y, m, d] = ymdIn(p.tz, now);
+  const today = localDate(p.tz, now);
   let best: { key: PrayerKey; prayerAt: Date; fireAt: Date } | null = null;
   for (const offset of [-1, 0, 1]) {
-    // adhan membaca komponen tanggal; jam diabaikan, hasilnya instan UTC yang benar.
-    const s = scheduleFor(new Date(y, m - 1, d + offset, 12), p);
+    const s = scheduleOn(addDays(today, offset), p);
     for (const key of FARDH) {
       const prayerAt = s[key];
       const fireAt = new Date(prayerAt.getTime() - p.beforeMin * 60_000);
@@ -65,6 +49,30 @@ export function dueReminder(p: ReminderPrefs, now: Date, lastSentAt: Date | null
   return {
     ...best,
     title: p.beforeMin ? `${p.beforeMin} menit lagi ${name}` : `Waktu ${name}`,
-    body: `${name} pukul ${timeIn(p.tz, best.prayerAt)} · ${p.label}`,
+    body: `${name} pukul ${clockTime(p.tz, best.prayerAt)} · ${p.label}`,
   };
+}
+
+/**
+ * Pengingat berikutnya untuk notifikasi lokal (aplikasi terbuka).
+ * `lastPrayerAt` = waktu salat yang terakhir sudah diingatkan, agar satu waktu salat
+ * tidak diingatkan berulang kali. Waktu kirim tidak pernah sebelum `now`.
+ */
+export function nextLocalReminder(
+  o: PrayerOptions,
+  now: Date,
+  beforeMin: number,
+  lastPrayerAt: number | null,
+): { key: PrayerKey; prayerAt: Date; fireAt: Date; date: string } {
+  let probe = now;
+  for (let i = 0; i < 6; i++) {
+    const n = nextPrayer(probe, o);
+    if (lastPrayerAt !== null && n.at.getTime() <= lastPrayerAt) {
+      probe = new Date(n.at.getTime() + 1000);
+      continue;
+    }
+    const fireAt = new Date(Math.max(now.getTime(), n.at.getTime() - beforeMin * 60_000));
+    return { key: n.key, prayerAt: n.at, fireAt, date: n.date };
+  }
+  throw new Error("Jadwal pengingat tidak ditemukan.");
 }
