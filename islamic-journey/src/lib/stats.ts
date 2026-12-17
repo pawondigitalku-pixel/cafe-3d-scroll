@@ -54,13 +54,18 @@ export interface Summary {
   dzikirDays: number;
   sedekahDays: number;
   puasaDays: number;
-  /** hari berturut-turut (berakhir di hari terakhir rentang) dengan 5 salat wajib tercatat */
+  /**
+   * Hari berturut-turut dengan 5 salat wajib tercatat, berakhir di hari terakhir rentang.
+   * Hari terakhir (hari ini) yang belum lengkap tidak memutus hitungan karena masih berjalan.
+   */
   streak: number;
 }
 
 export function summarize(scores: DayScore[]): Summary {
   let streak = 0;
-  for (let i = scores.length - 1; i >= 0 && scores[i].fardh === 5; i--) streak++;
+  let i = scores.length - 1;
+  if (i >= 0 && scores[i].fardh < 5) i--;
+  for (; i >= 0 && scores[i].fardh === 5; i--) streak++;
   const fardh = scores.reduce((a, s) => a + s.fardh, 0);
   return {
     days: scores.length,

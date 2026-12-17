@@ -32,5 +32,9 @@ test("summarize menghitung rasio dan hari lengkap berturut-turut", () => {
   assert.equal(sum.fullFardhDays, 2);
   assert.equal(sum.tilawah, 25);
   assert.equal(Math.round(sum.fardhRate * 100), 67);
-  assert.equal(summarize(["2026-12-13", "2026-12-15"].map((k) => dayScore(data, k))).streak, 0);
+  // Hari ini (12-15) baru 2/5: belum memutus rangkaian 13–14.
+  assert.equal(summarize(["2026-12-13", "2026-12-14", "2026-12-15"].map((k) => dayScore(data, k))).streak, 2);
+  // Hari yang terlewat di tengah tetap memutus rangkaian.
+  assert.equal(summarize(["2026-12-13", "2026-12-15", "2026-12-14"].map((k) => dayScore(data, k))).streak, 1);
+  assert.equal(summarize(["2026-12-15", "2026-12-01"].map((k) => dayScore(data, k))).streak, 0);
 });
