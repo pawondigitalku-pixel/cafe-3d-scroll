@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --paper: #eef1e8;
+  --paper-2: #e2e8dc;
+  --card: #f8faf5;
+  --ink: #14201a;
+  --ink-2: #4b5c52;
+  --line: #ccd6c7;
+  --emerald: #0b3326;
+  --emerald-deep: #062319;
+  --sage: #6f8f7b;
+  --brass: #c2a15a;
+  --brass-ink: #7d5f1d;
+  --on-dark: #e9efe6;
+  --on-dark-2: #a9bdb0;
+  --danger: #a3372b;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #04170f;
+  --paper-2: #0a2219;
+  --card: #0c271d;
+  --ink: #e5ece2;
+  --ink-2: #a3b6aa;
+  --line: #1f4134;
+  --emerald: #0f3d2e;
+  --emerald-deep: #021009;
+  --brass-ink: #d6b673;
+  --danger: #e58a7e;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-emerald: var(--emerald);
+  --color-emerald-deep: var(--emerald-deep);
+  --color-sage: var(--sage);
+  --color-brass: var(--brass);
+  --color-brass-ink: var(--brass-ink);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-2: var(--on-dark-2);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-scheherazade), "Amiri", "Traditional Arabic", serif;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-feature-settings: "ss01";
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--brass);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.arabic {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  text-align: right;
+  line-height: 2.1;
+  font-feature-settings: normal;
+  word-spacing: 0.06em;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  .btn-primary {
+    @apply items-center justify-center gap-2 rounded-full bg-emerald px-5 min-h-11 font-semibold text-on-dark transition-colors hover:bg-emerald-deep disabled:opacity-50;
+  }
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line px-4 min-h-11 font-medium text-ink transition-colors hover:bg-paper-2 disabled:opacity-50;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line bg-card px-3.5 min-h-12 text-ink placeholder:text-ink-2/70;
+  }
+  .label {
+    @apply block text-sm font-medium text-ink-2 mb-1.5;
+  }
+  .panel {
+    @apply rounded-2xl bg-card border border-line;
+  }
+  .tab-link {
+    @apply flex flex-col items-center gap-0.5 pt-2.5 pb-2 text-[11px] font-medium text-on-dark-2 min-h-14;
+  }
+  .tab-link[aria-current="page"] {
+    @apply text-brass;
+  }
+  .side-link {
+    @apply flex items-center gap-3 rounded-xl px-3 min-h-11 text-on-dark-2 hover:bg-white/5 hover:text-on-dark;
+  }
+  .side-link[aria-current="page"] {
+    @apply bg-white/8 text-on-dark;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line px-3.5 min-h-10 text-sm font-medium;
+  }
+  .chip[aria-pressed="true"],
+  .chip[aria-selected="true"] {
+    @apply bg-emerald text-on-dark border-emerald;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
