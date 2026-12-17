@@ -33,8 +33,7 @@ export default function Page() {
           ))}
         </ul>
         <p className="text-sm text-ink-2 mt-4">
-          Sambil menunggu, Anda bisa membaca <Link href="/quran" className="underline underline-offset-4">Al-Qur&apos;an beserta tafsir</Link> dan{" "}
-          <Link href="/doa" className="underline underline-offset-4">doa harian</Link> yang sudah dilengkapi rujukan.
+          Sambil menunggu, Anda bisa membaca <Link href="/quran" className="underline underline-offset-4">Al-Qur&apos;an</Link>.
         </p>
       </Section>
     </div>

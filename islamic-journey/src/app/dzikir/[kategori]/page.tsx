@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { DZIKIR } from "@/content/dzikir";
+import { publicKategori } from "@/content/policy";
 import { DzikirSession } from "./DzikirSession";
 
 export function generateStaticParams() {
@@ -8,6 +9,7 @@ export function generateStaticParams() {
 
 export default async function Page({ params }: { params: Promise<{ kategori: string }> }) {
   const { kategori } = await params;
-  if (!DZIKIR.some((k) => k.id === kategori)) notFound();
-  return <DzikirSession id={kategori} />;
+  const kat = DZIKIR.find((k) => k.id === kategori);
+  if (!kat) notFound();
+  return <DzikirSession kat={publicKategori(kat)} />;
 }

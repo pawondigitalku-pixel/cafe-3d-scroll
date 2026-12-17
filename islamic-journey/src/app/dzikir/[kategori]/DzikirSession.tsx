@@ -1,21 +1,24 @@
 "use client";
 
-import { DZIKIR } from "@/content/dzikir";
 import { PageHeader, Section, ProgressBar } from "@/components/ui";
 import { BacaanCard } from "@/components/Bacaan";
-import { ReviewNotice } from "@/components/ReviewNotice";
+import { PendingContent } from "@/components/ReviewNotice";
+import type { PublicKategori } from "@/content/policy";
 import { update, useData, useHydrated } from "@/lib/store";
 import { dateKey } from "@/lib/hijri";
 import { Icon } from "@/components/Icon";
 
-export function DzikirSession({ id }: { id: string }) {
-  const kat = DZIKIR.find((k) => k.id === id)!;
+export function DzikirSession({ kat }: { kat: PublicKategori }) {
+  const id = kat.id;
+  // Sesi hanya bisa "lengkap" bila seluruh bacaan kategori sudah terverifikasi dan tampil.
+  // Selama ada yang disembunyikan, hitungan dan pencatatan otomatis ke tracker dimatikan.
+  const countable = kat.hidden === 0;
   const data = useData();
   const hydrated = useHydrated();
   const today = dateKey(new Date());
   const sessKey = `${today}:${id}`;
   const counts = (hydrated && data.dzikir.session[sessKey]) || {};
-  const done = kat.items.filter((b) => (counts[b.id] ?? 0) >= (b.count ?? 1)).length;
+  const done = kat.items.filter((b) => (counts[b.id] ?? 0) >= (b.repetitionCount ?? 1)).length;
 
   const tap = (itemId: string, target: number) =>
     update((d) => {
@@ -23,7 +26,7 @@ export function DzikirSession({ id }: { id: string }) {
       s[itemId] = Math.min(target, (s[itemId] ?? 0) + 1);
       // Simpan hanya 14 hari terakhir.
       for (const k of Object.keys(d.dzikir.session)) if (k.slice(0, 10) < dateKey(new Date(Date.now() - 14 * 86400_000))) delete d.dzikir.session[k];
-      const allDone = kat.items.every((b) => (s[b.id] ?? 0) >= (b.count ?? 1));
+      const allDone = kat.items.every((b) => (s[b.id] ?? 0) >= (b.repetitionCount ?? 1));
       if (allDone) {
         const day = (d.tracker[today] ??= { fardh: {}, sunnah: {}, tilawah: 0, dzikir: false, sedekah: false, puasa: false });
         day.dzikir = true;
@@ -35,6 +38,25 @@ export function DzikirSession({ id }: { id: string }) {
     });
 
   const reset = () => update((d) => void delete d.dzikir.session[sessKey]);
+
+  if (!countable) {
+    return (
+      <div>
+        <PageHeader title={kat.title} back="/dzikir" />
+        <Section className="space-y-3">
+          <PendingContent hidden={kat.hidden}>
+            <p className="text-sm text-ink-2 tnum">
+              {kat.hidden} dari {kat.total} bacaan pada {kat.title.toLowerCase()} masih menunggu verifikasi, sehingga penghitung sesi belum diaktifkan. Anda tetap bisa mencatat dzikir secara manual di Ibadah tracker.
+            </p>
+          </PendingContent>
+          {kat.items.length > 0 && <h2 className="text-lg font-semibold pt-4">Ayat yang sudah bisa dibaca</h2>}
+          {kat.items.map((b) => (
+            <BacaanCard key={b.id} b={b} />
+          ))}
+        </Section>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -50,11 +72,10 @@ export function DzikirSession({ id }: { id: string }) {
           </p>
           <ProgressBar value={done / kat.items.length} label="Progres dzikir" />
         </div>
-        <ReviewNotice />
       </Section>
       <Section className="space-y-3">
         {kat.items.map((b) => {
-          const target = b.count ?? 1;
+          const target = b.repetitionCount ?? 1;
           const c = counts[b.id] ?? 0;
           const complete = c >= target;
           return (

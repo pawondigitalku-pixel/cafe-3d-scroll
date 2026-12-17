@@ -1,11 +1,19 @@
-import { CONTENT_REVIEW } from "@/content/types";
+import { PENDING_MESSAGE } from "@/content/policy";
+import { Icon } from "./Icon";
 
-/** Tampil hanya selama konten doa/dzikir belum ditandai terverifikasi oleh peninjau. */
-export function ReviewNotice() {
-  if (CONTENT_REVIEW.status === "terverifikasi") return null;
+/** Empty state untuk bacaan yang disembunyikan karena belum lolos verifikasi sumber. */
+export function PendingContent({ hidden, children }: { hidden: number; children?: React.ReactNode }) {
+  if (hidden <= 0) return null;
   return (
-    <p className="rounded-xl border border-brass/50 bg-brass/10 px-4 py-3 text-sm">
-      Konten ini sedang ditinjau ulang. Bila menemukan kekeliruan, laporkan lewat halaman bantuan.
-    </p>
+    <div role="status" className="rounded-2xl border border-line bg-card p-5 flex gap-4 items-start">
+      <span className="shrink-0 grid place-items-center size-10 rounded-full bg-paper-2 text-sage">
+        <Icon name="search" size={18} />
+      </span>
+      <div className="space-y-1.5">
+        <p className="font-semibold">Menunggu verifikasi</p>
+        <p className="text-sm text-ink-2">{PENDING_MESSAGE}</p>
+        {children}
+      </div>
+    </div>
   );
 }

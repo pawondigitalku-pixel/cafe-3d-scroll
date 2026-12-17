@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { PageHeader, Section } from "@/components/ui";
-import { TASBIH_PRESETS } from "@/content/dzikir";
+import { TASBIH_PRESETS } from "@/content/tasbih";
 import { update, useData, useHydrated } from "@/lib/store";
 import { dateKey } from "@/lib/hijri";
 import { Icon } from "@/components/Icon";
